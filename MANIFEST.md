@@ -13,6 +13,7 @@
 | `README.md` | 仓库总览：一句话主张、结构、两档架构、数据、复现环境、许可 |
 | `MANIFEST.md` | 本文件清单 |
 | `LICENSE` | MIT 许可 |
+| `requirements.txt` | graphrag 环境依赖（conda env: graphrag，Python 3.12，含 langgraph/neo4j/ragas/langchain 等全套） |
 | `.gitignore` | 忽略 `__pycache__`/`.ipynb_checkpoints`/`.pytest_cache`/`.docx`/`.env`/`.datasources.json` 等 |
 
 ---

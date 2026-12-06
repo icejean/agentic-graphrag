@@ -103,6 +103,8 @@ agentic-graphrag/
 
 ## 复现
 
+Python 依赖已冻结在 [`requirements.txt`](requirements.txt)（`pip install -r requirements.txt`，含 langgraph/neo4j/ragas/langchain 等）。
+
 完整复现需要以下运行时环境（均不包含在本仓库）：
 
 1. **Neo4j 图数据库** `tax_regulation`：由 `code/pipeline/` 建图链从公开法规源构建（`build_graph.py` + `build_embedding.py`，bge-m3 向量）。**也可直接下载已建好的图数据**（约 2GB）[`neo4j.dump`](https://jeanye.cn/tmp/neo4j.dump)，用 `neo4j-admin database load` 载入，跳过爬取 + 建图 + 向量化。**注**：Neo4j 社区版仅支持单库在线，此 dump 因此混入了少量无关的独立子图，**只有 `__TAX_*__` 标签（`__TAX_DOCUMENT__`/`__TAX_ITEM__`/`__TAX_INTERPRETATION__`/`__TAX_ATTACHMENT__`/`__TAX_GUIDANCE__`）才是税收法规域子图**。
