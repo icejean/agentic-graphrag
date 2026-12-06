@@ -44,12 +44,13 @@ agentic-graphrag/
 │   ├── benchmark/          # 抽样基准（100 题 / 20 题 / 信任轴 / 确定性）
 │   └── resources/          # tax_regulation_notes.md + schema.json（「S 锚点」）
 ├── specs/                  # 11 份 SPEC（建图/两档 MCP/ragas/超专家/…）
-└── results/                # 全量评测证据
-    ├── 20q-eval-report.md  # 20 题两档测评报告
-    ├── trust-axis-*.md     # 信任轴（确定性轴）结果
-    ├── round1/ round2/ round3/         # 100 题 × 3 轮逐题结果
-    ├── ragas_eval_out/                  # ragas 评估逐题产物
-    └── pass3_*/                          # pass@3 逐题结果（信任轴）
+├── results/                # 全量评测证据
+│   ├── 20q-eval-report.md  # 20 题两档测评报告
+│   ├── trust-axis-*.md     # 信任轴（确定性轴）结果
+│   ├── round1/ round2/ round3/         # 100 题 × 3 轮逐题结果
+│   ├── ragas_eval_out/                  # ragas 评估逐题产物
+│   └── pass3_*/                          # pass@3 逐题结果（信任轴）
+└── chats/                  # DataAI Portal 实际对话记录（4 个 HTML）
 ```
 
 每个文件的详细用途见 [`MANIFEST.md`](MANIFEST.md)。

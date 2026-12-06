@@ -256,3 +256,16 @@
 | `pass3_q909_r1/2/3/` | 漏题 q909 补跑 3 轮（list 题，稳定答对）|
 
 > 逐题 `q{gid}.json` 与顶层汇总的关系：原始 JSON 是判分中间产物（可重跑生成），`ragas_scores*.csv` 与顶层 `.md`/`_out.json` 是聚合后的证据。论文 §5 引用的正确率/超专家率/信任轴指标均由这些逐题 JSON 聚合而来。
+
+---
+
+## chats/ — DataAI Portal 实际对话记录（4）
+
+DataAI Portal 中 tax_regulation 知识图谱问答的真实会话导出（HTML），展示两档适配器实际运行效果。
+
+| 文件 | 作用 |
+|---|---|
+| `chat-0846c698.html` | 最早税域 MCP 工具可用性验证 + 增值税税率分档问答（全国口径） |
+| `chat-414d8ffd.html` | 铁路电子客票退票费进项抵扣问答（带 document_id/clause_id 溯源） |
+| `chat-9785cd49.html` | Schema/notes 用法笔记 + 资源综合利用增值税即征即退（并行查询） |
+| `chat-b7c890dc.html` | 深圳土地增值税预征率（地方口径 / 时空护栏） |
