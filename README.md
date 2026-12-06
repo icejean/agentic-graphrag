@@ -17,7 +17,7 @@
 
 一句话 novelty：**让确定性计算引擎反向验证概率性检索引擎**——用 Cypher 确定性重算核验 GraphRAG 的检索与答案。
 
-与已发表的《Multi-engine Joint State Data Analysis》(arXiv:2611.00807) 互补：前者精确**计算**结构化数据，本文精确**检索**运用业务知识；两者共享同一套 **M+S 运作机制**（M=多轮自主迭代、S=一次性注入）。
+与已发表的《Multi-engine Joint State Data Analysis》（[arXiv:2611.00807](https://arxiv.org/abs/2611.00807) · [仓库](https://github.com/icejean/multi-engine-joint-state-data-analysis)）互补：前者精确**计算**结构化数据，本文精确**检索**运用业务知识；两者共享同一套 **M+S 运作机制**（M=多轮自主迭代、S=一次性注入）。
 
 ---
 
