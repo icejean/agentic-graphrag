@@ -276,4 +276,6 @@ DataAI Portal 中 tax_regulation 知识图谱问答的真实会话导出（HTML�
 
 | 文件 | 作用 |
 |---|---|
-| `tax_regulation-1.PNG` ~ `tax_regulation-11.PNG` | DataAI Portal 运行时截图，其中若干张为官方「粤税宝-智能咨询」的同题对比（时空护栏退票费案例等） |
+| `tax_regulation-1.PNG`、`-2.PNG`、`-3.PNG`、`-4.PNG`、`-6.PNG`、`-11.PNG` | DataAI Portal 对话截图（6 张） |
+| `tax_regulation-5.PNG`、`-7.PNG`、`-8.PNG` | 官方「粤税宝-智能咨询」对话截图（3 张，同题对比） |
+| `tax_regulation-9.PNG`、`-10.PNG` | Neo4j Browser 查看 KG Schema 截图（2 张） |
