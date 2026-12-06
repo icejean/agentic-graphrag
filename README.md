@@ -72,6 +72,20 @@ agentic-graphrag/
 
 ## 数据
 
+### 法规文件（documents）
+
+知识图谱由官方税务局网站的税收法规文件构建，三源合计 **8,331 份**（均公开、无版权问题），另有解读 1,466 份、指引 3 份：
+
+| source | 法规文件 | 出处 | 解读 |
+|---|---|---|---|
+| `fgk`（全国） | 5,025 | fgk.chinatax.gov.cn 政策法规库 | 1,054 |
+| `guangdong`（广东） | 3,239 | guangdong.chinatax.gov.cn 地方性法规 | 180 |
+| `shenzhen`（深圳） | 67 | shenzhen.chinatax.gov.cn 地方性法规（计划单列市） | 232 |
+
+文件正文与层级存于 MySQL（结构见 `code/pipeline/schema.sql`），图存于 Neo4j（`__TAX_*__` 节点），可从 [`neo4j.dump`](https://jeanye.cn/tmp/neo4j.dump) 直接下载，或用 `code/pipeline/` 爬虫重建。
+
+### gold 题库（qa_gold）
+
 `data/qa_gold.json` 为评测 gold 全集 **2000 条**，三源均为官方税务局网站公开内容（无版权问题）：
 
 | source | 数量 | 出处 |
