@@ -100,7 +100,11 @@ agentic-graphrag/
 
 每条的字段含 `answer_type`（binary/semantic/numeric/list）、`region`（全国/广东省/深圳市）、`gold_qualified`（质量门槛 1281 通过）、`gold_outdated`（110 条时效性专项，用于时空护栏测试）。质量门槛与分层抽样规范见 [`specs/gold-curation-spec.md`](specs/gold-curation-spec.md)。
 
-数据截至 **2026-11-04**，不含三个来源（fgk / guangdong / shenzhen）此后新增的文件；需纳入最新文件时，用仓库代码增量添加（`code/pipeline/` 爬虫重新抓取 + `test_delete_pipeline.py` 增量重建）。
+数据截至 **2026-11-04**，不含三个来源（fgk / guangdong / shenzhen）此后新增的文件。纳入最新文件走统一增量管线（主闸为 `in_graph` 标志，规范见 [`specs/tax-kg-incremental-pipeline-spec.md`](specs/tax-kg-incremental-pipeline-spec.md)）：
+
+1. 新文件落库（`in_graph=0`）→ `scan_all --only-null` 分类 `structure_type` → `llm_run --only-new` 条款拆分；
+2. **地方→全国搭桥**：省市级/计划单列市文件（广东、深圳）正文**没有内联超链接**（全国 fgk 有 5,004 个），须用 `gd_citation_extract.py` / `sz_citation_extract.py` 从正文抽《X》→ 标题精确匹配 → 合成 `inline_refs`（广东 3,939 条、74% 指向全国）。**不搭桥则地方文件无引用网络，检索时够不到全国框架**；
+3. `fill_refs --only-null` 条级回填 → `build_graph --incremental` 按 `document_id` MERGE（据 `inline_refs` 建 CITES 边）→ `build_embedding --missing` 补向量 → 置 `in_graph=1`。
 
 ---
 
