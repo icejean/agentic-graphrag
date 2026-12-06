@@ -100,7 +100,7 @@ agentic-graphrag/
 
 每条的字段含 `answer_type`（binary/semantic/numeric/list）、`region`（全国/广东省/深圳市）、`gold_qualified`（质量门槛 1281 通过）、`gold_outdated`（110 条时效性专项，用于时空护栏测试）。质量门槛与分层抽样规范见 [`specs/gold-curation-spec.md`](specs/gold-curation-spec.md)。
 
-数据截至 **2026-11-04**，不含三个来源（fgk / guangdong / shenzhen）此后新增的文件。纳入最新文件走统一增量管线（主闸为 `in_graph` 标志，规范见 [`specs/tax-kg-incremental-pipeline-spec.md`](specs/tax-kg-incremental-pipeline-spec.md)）：
+数据截至 **2026-11-04**，不含三个来源（fgk / guangdong / shenzhen）此后新增的文件。纳入最新文件走统一增量管线（主闸为 `in_graph` 标志，规范见 [`specs/tax-kg-incremental-pipeline-spec.md`](specs/tax-kg-incremental-pipeline-spec.md)）。**增量爬取无需专门脚本或参数，直接重跑同一个爬虫**（`crawler.py` / `gd_crawler.py` / `sz_crawler.py`，手工触发）：靠 `(source, article_id)` 唯一键幂等 upsert + resume 跳过已爬文件，新文件以 `in_graph=0` 落库、正文（`content_html`）有变化的文件重置 `in_graph=0` 触发重处理、未变的保持不动。随后：
 
 1. 新文件落库（`in_graph=0`）→ `scan_all --only-null` 分类 `structure_type` → `llm_run --only-new` 条款拆分；
 2. **地方→全国搭桥**：省市级/计划单列市文件（广东、深圳）正文**没有内联超链接**（全国 fgk 有 5,004 个），须用 `gd_citation_extract.py` / `sz_citation_extract.py` 从正文抽《X》→ 标题精确匹配 → 合成 `inline_refs`（广东 3,939 条、74% 指向全国）。**不搭桥则地方文件无引用网络，检索时够不到全国框架**；
