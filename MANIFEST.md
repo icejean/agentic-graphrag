@@ -259,9 +259,11 @@
 
 ---
 
-## chats/ — DataAI Portal 实际对话记录（4）
+## chats/ — DataAI Portal 实际对话记录与运行时截图
 
-DataAI Portal 中 tax_regulation 知识图谱问答的真实会话导出（HTML），展示两档适配器实际运行效果。
+DataAI Portal 中 tax_regulation 知识图谱问答的真实会话导出（HTML）+ 运行时截图（PNG），展示两档适配器实际运行效果及与官方「粤税宝-智能咨询」的同题对比。
+
+### 对话记录（HTML，4）
 
 | 文件 | 作用 |
 |---|---|
@@ -269,3 +271,9 @@ DataAI Portal 中 tax_regulation 知识图谱问答的真实会话导出（HTML�
 | `chat-414d8ffd.html` | 铁路电子客票退票费进项抵扣问答（带 document_id/clause_id 溯源） |
 | `chat-9785cd49.html` | Schema/notes 用法笔记 + 资源综合利用增值税即征即退（并行查询） |
 | `chat-b7c890dc.html` | 深圳土地增值税预征率（地方口径 / 时空护栏） |
+
+### 运行时截图（PNG，11）
+
+| 文件 | 作用 |
+|---|---|
+| `tax_regulation-1.PNG` ~ `tax_regulation-11.PNG` | DataAI Portal 运行时截图，其中若干张为官方「粤税宝-智能咨询」的同题对比（时空护栏退票费案例等） |
