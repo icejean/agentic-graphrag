@@ -19,7 +19,7 @@
 
 与已发表的《Multi-engine Joint State Data Analysis》（[arXiv:2611.00807](https://arxiv.org/abs/2611.00807) · [仓库](https://github.com/icejean/multi-engine-joint-state-data-analysis)）互补：前者精确**计算**结构化数据，本文精确**检索**运用业务知识；两者共享同一套 **M+S 运作机制**（M=多轮自主迭代、S=一次性注入）。
 
-**延伸阅读**：作者已出版著作 **《GraphRAG实战》**（系统讲解 GraphRAG 的原理与实践），出版介绍见 [微信推文](https://mp.weixin.qq.com/s/u1dRaxawTtsNpJRu813ITg)。
+**延伸阅读**：作者已出版著作 **《GraphRAG实战》**（系统讲解 GraphRAG 的原理与实践）——[出版介绍](https://mp.weixin.qq.com/s/u1dRaxawTtsNpJRu813ITg) · [配套仓库](https://github.com/icejean/GraphRAG)。
 
 ---
 
