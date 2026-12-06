@@ -83,6 +83,8 @@ agentic-graphrag/
 
 每条的字段含 `answer_type`（binary/semantic/numeric/list）、`region`（全国/广东省/深圳市）、`gold_qualified`（质量门槛 1281 通过）、`gold_outdated`（110 条时效性专项，用于时空护栏测试）。质量门槛与分层抽样规范见 [`specs/gold-curation-spec.md`](specs/gold-curation-spec.md)。
 
+数据截至 **2026-11-04**，不含三个来源（fgk / guangdong / shenzhen）此后新增的文件；需纳入最新文件时，用仓库代码增量添加（`code/pipeline/` 爬虫重新抓取 + `test_delete_pipeline.py` 增量重建）。
+
 ---
 
 ## 复现
