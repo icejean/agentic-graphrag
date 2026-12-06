@@ -123,6 +123,22 @@ Python 依赖已冻结在 [`requirements.txt`](requirements.txt)（`pip install 
 
 ---
 
+## 来路
+
+本仓库的落地不是一次灵光乍现，而是一条长期路线的水到渠成：
+
+- 《GraphRAG实战》与《GraphRAG实战 II》把 GraphRAG 的原理与实践系统成书；
+- 《Multi-engine Joint State Data Analysis》（[arXiv:2611.00807](https://arxiv.org/abs/2611.00807)）把「多引擎 × 持久上下文」的机制讲清；
+- 本仓库再把 Harness Agent 的编排与独立验证、MCP 的按需插拔、DataAI Portal 的集成，真正落到税收法规这一高精度领域。
+
+罗马不是一天建成的。税收法规域的落地，是上述每一步**厚积薄发、水到渠成**的结果；建图、评测、两档对照、时空护栏的全部证据都公开在此，可复现、可核算。
+
+AI 时代的天地足够广阔，容得下各显神通；做好自己，是走得更远的正道。
+
+希望人们都用体育精神去竞争，让 AI 更快更好地赋能各行各业。
+
+---
+
 ## 许可
 
 代码与数据均采用 [MIT License](LICENSE)。税收法规条文与热点问答为官方公开内容，无版权问题。
