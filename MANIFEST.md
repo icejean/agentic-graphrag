@@ -246,10 +246,10 @@
 
 | 目录 | 内容 |
 |---|---|
-| `round1/` | **100 题 × 第 1 轮**逐题结果（每题含题目/gold/轻档答案/重档答案/判分字段）+ `ragas_scores_round1.csv` 汇总 |
-| `round2/` | 100 题 × 第 2 轮（复跑 + 通用化清理去过拟合）|
-| `round3/` | 100 题 × 第 3 轮（**论文引用口径：轻 95% / 重 96%**）|
-| `ragas_eval_out/` | ragas 评估逐题产物 + `ragas_scores_100q.csv` 汇总 |
+| `round1/` | **100 题基准** + 9 题 `gold_outdated` 时效性起步集（每题含题目/gold/轻档答案/重档答案/判分字段）+ `ragas_scores_round1.csv` 汇总 |
+| `round2/` | **100 题基准** + 41 题补充（28 题 `gold_outdated` 时效性扩充 + 6 题地方口径 + 7 题 `constructed` 题面修正）+ `exceeds_expert_eval_out_round12.json` 汇总 |
+| `round3/` | **100 题基准** + 41 题补充（构成同 round2；**论文引用口径：轻 95% / 重 96%**）+ `ragas_scores.csv` 汇总 |
+| `ragas_eval_out/` | ragas 评估逐题产物 + 3 个汇总 csv（`ragas_scores_100q.csv` / `ragas_scores_20q_full.csv` / `ragas_scores.csv`） |
 | `pass3_round1/2/3/` | 信任轴 14 题并集 × 3 轮 pass@3（翻转率/逮住率证据）|
 | `pass3_q45q217_r1/2/3/` | round3 新暴露语义错题 q45/q217 补跑 3 轮 |
 | `pass3_q909_r1/2/3/` | 漏题 q909 补跑 3 轮（list 题，稳定答对）|
