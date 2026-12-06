@@ -1,0 +1,305 @@
+{
+  "datasource": "tax_regulation",
+  "type": "graph",
+  "description": "税收法规知识图谱（Neo4j 数据源 tax_regulation 内 domain='tax_regulation' 子图）。统一 ITEM 标签（不区分章/节/条/款/项），层级靠 BELONGSTO 边 + depth 属性；seq_no 记文件内流水序供重组文本。单一 content 向量索引覆盖全文。",
+  "scope_note": "⚠️ 锁 domain='tax_regulation'（该 Neo4j 混有 business_rules/stackoverflow/top_answers/vector2 等无关 demo 子图）。查税必须加 domain='tax_regulation' 过滤，或从根节点 __TAX_REGULATION__ 出发 BELONGSTO* 遍历。",
+  "ignored_properties": [
+    "domain",
+    "title_embedding",
+    "content_embedding"
+  ],
+  "nodes": {
+    "__TAX_REGULATION__": {
+      "count": 1,
+      "desc": "虚拟根节点（整图连通树的根，无正文）",
+      "properties": {
+        "name": {
+          "type": "String",
+          "sample": "税收法规",
+          "desc": "图谱名",
+          "options": ["税收法规"]
+        }
+      }
+    },
+    "__TAX_DOCUMENT__": {
+      "count": 8321,
+      "desc": "法规文件（全国 5025 + 广东 3229 + 深圳 67；含无层级短通知 + 降级一般法律）",
+      "properties": {
+        "document_id": {
+          "type": "Integer",
+          "sample": 23,
+          "desc": "文件 id（唯一，MySQL documents.id）"
+        },
+        "article_id": {
+          "type": "String",
+          "sample": "5247426",
+          "desc": "官方 articleId"
+        },
+        "title": {
+          "type": "String",
+          "sample": "国家税务总局关于起征点标准等增值税征管事项的公告",
+          "desc": "标题（title_vector 向量索引对象）"
+        },
+        "channel_code": {
+          "type": "String",
+          "sample": "c100012",
+          "desc": "频道码"
+        },
+        "channel_name": {
+          "type": "String",
+          "sample": "税务规范性文件",
+          "desc": "频道名"
+        },
+        "structure_type": {
+          "type": "String",
+          "sample": "一二三型",
+          "desc": "结构类型",
+          "options": ["一二三型", "无层级", "条型", "章条型", "混合"]
+        },
+        "effect_level": {
+          "type": "String",
+          "sample": "全文有效",
+          "desc": "效力状态（历史税收问题需适用当时生效文件；失效文件仍可检索，交 LLM 综合，不按效力过滤；空/NULL 默认视为有效）",
+          "options": ["全文有效", "全文废止", "已修改", "全文失效", "尚未生效", ""]
+        },
+        "issue_date": {
+          "type": "String",
+          "sample": "2025-01-30",
+          "desc": "成文日期"
+        },
+        "publish_date": {
+          "type": "String",
+          "sample": "2026-01-30",
+          "desc": "发布日期"
+        },
+        "source": {
+          "type": "String",
+          "sample": "guangdong",
+          "desc": "来源站点（fgk=全国 / guangdong=广东 / shenzhen=深圳）",
+          "options": ["fgk", "guangdong", "shenzhen"]
+        },
+        "region": {
+          "type": "String",
+          "sample": "广州市",
+          "desc": "行政区域（全国=NULL；省级=广东省；市级=广州市…横琴粤澳深度合作区）"
+        },
+        "level": {
+          "type": "String",
+          "sample": "市级",
+          "desc": "层级（全国/省级/市级）",
+          "options": ["全国", "省级", "市级"]
+        }
+      }
+    },
+    "__TAX_ITEM__": {
+      "count": 143758,
+      "desc": "条款（统一标签：拆分条款 141235 + 无层级整篇 2523，clause_id 负数=整篇节点）",
+      "properties": {
+        "clause_id": {
+          "type": "Integer",
+          "sample": 36,
+          "desc": "条款 id（唯一；负数=无层级整篇节点）"
+        },
+        "document_id": {
+          "type": "Integer",
+          "sample": 1,
+          "desc": "所属文件 id"
+        },
+        "depth": {
+          "type": "Integer",
+          "sample": 1,
+          "desc": "嵌套深度（1=顶层，即 level 属性）"
+        },
+        "seq": {
+          "type": "String",
+          "sample": "第一条",
+          "desc": "序号（第X条/一、/（一）/阿拉伯 1./null）"
+        },
+        "seq_no": {
+          "type": "Integer",
+          "sample": 0,
+          "desc": "文件内流水序（flatten 前序=文档顺序，重组文件/章节文本用 document_id+seq_no 排序）"
+        },
+        "content": {
+          "type": "String",
+          "sample": "为贯彻落实中办、国办印发的《关于进一步深化税收征管改革的意见》…",
+          "desc": "正文（content_vector 向量索引对象）"
+        }
+      }
+    },
+    "__TAX_INTERPRETATION__": {
+      "count": 1274,
+      "desc": "文字解读（全国 c100015/c100016 + 广东 wzjd + 深圳 zcjd；图解/视频/问答解读刻意未爬）",
+      "properties": {
+        "interpretation_id": {
+          "type": "Integer",
+          "sample": 1,
+          "desc": "解读 id（唯一）"
+        },
+        "article_id": {
+          "type": "String",
+          "sample": "5235331",
+          "desc": "官方 articleId"
+        },
+        "title": {
+          "type": "String",
+          "sample": "关于《…铁路客运推广使用全面数字化的电子发票》…",
+          "desc": "解读标题"
+        },
+        "channel_code": {
+          "type": "String",
+          "sample": "c100015",
+          "desc": "频道码"
+        },
+        "url": {
+          "type": "String",
+          "sample": "https://fgk.chinatax.gov.cn/zcfgk/c100015/c52…",
+          "desc": "原文链接"
+        },
+        "source": {
+          "type": "String",
+          "sample": "fgk",
+          "desc": "来源站点（fgk=全国 / guangdong=广东 / shenzhen=深圳）",
+          "options": ["fgk", "guangdong", "shenzhen"]
+        },
+        "region": {
+          "type": "String",
+          "sample": "广东省",
+          "desc": "行政区域（全国=NULL；省级=广东省；市级=广州市…）"
+        },
+        "level": {
+          "type": "String",
+          "sample": "省级",
+          "desc": "层级（全国/省级/市级）",
+          "options": ["全国", "省级", "市级"]
+        }
+      }
+    },
+    "__TAX_GUIDANCE__": {
+      "count": 3,
+      "desc": "指引（c100022）",
+      "properties": {
+        "guidance_id": {
+          "type": "Integer",
+          "sample": 1,
+          "desc": "指引 id（唯一）"
+        },
+        "article_id": {
+          "type": "String",
+          "sample": "5215624",
+          "desc": "官方 articleId"
+        },
+        "title": {
+          "type": "String",
+          "sample": "研发费用税前加计扣除新政策指引",
+          "desc": "指引标题"
+        },
+        "channel_code": {
+          "type": "String",
+          "sample": "c100022",
+          "desc": "频道码"
+        },
+        "url": {
+          "type": "String",
+          "sample": "https://fgk.chinatax.gov.cn/zcfgk/c100022/c52…",
+          "desc": "原文链接"
+        }
+      }
+    },
+    "__TAX_ATTACHMENT__": {
+      "count": 4925,
+      "desc": "附件（只存名字+URL 不下载正文；HAS_ATTACHMENT 边从文件指向附件）",
+      "properties": {
+        "attachment_id": {
+          "type": "Integer",
+          "sample": 1,
+          "desc": "附件 id（唯一，MySQL attachments.id）"
+        },
+        "document_id": {
+          "type": "Integer",
+          "sample": 10469,
+          "desc": "所属文件 id"
+        },
+        "filename": {
+          "type": "String",
+          "sample": "调整后的出口专用税收票证式样.doc",
+          "desc": "附件文件名"
+        },
+        "url": {
+          "type": "String",
+          "sample": "https://shenzhen.chinatax.gov.cn/sztax/zcwj/zcfgk/dfzcfgk/202610/a397eaf1…/files/xxx.doc",
+          "desc": "附件原文链接（未下载，供溯源引用）"
+        },
+        "file_type": {
+          "type": "String",
+          "sample": ".doc",
+          "desc": "附件扩展名（.doc/.xls/.xlsx/.pdf/.rar 等）"
+        },
+        "source": {
+          "type": "String",
+          "sample": "shenzhen",
+          "desc": "来源站点（fgk=全国 / guangdong=广东 / shenzhen=深圳）",
+          "options": ["fgk", "guangdong", "shenzhen"]
+        },
+        "region": {
+          "type": "String",
+          "sample": "深圳市",
+          "desc": "行政区域（随所属文件传播；全国=NULL）"
+        },
+        "level": {
+          "type": "String",
+          "sample": "市级",
+          "desc": "层级（全国/省级/市级）",
+          "options": ["全国", "省级", "市级"]
+        }
+      }
+    }
+  },
+  "relationships": {
+    "BELONGSTO": {
+      "desc": "层级归属（方向=子→父，从叶子指向根）",
+      "pairs": [
+        {"from": "__TAX_ITEM__", "to": "__TAX_ITEM__"},
+        {"from": "__TAX_ITEM__", "to": "__TAX_DOCUMENT__"},
+        {"from": "__TAX_DOCUMENT__", "to": "__TAX_REGULATION__"}
+      ]
+    },
+    "CITES": {
+      "desc": "正文内联引用（方向=源→目标；源/目标可为文档或条款）",
+      "pairs": [
+        {"from": "__TAX_DOCUMENT__", "to": "__TAX_DOCUMENT__"},
+        {"from": "__TAX_DOCUMENT__", "to": "__TAX_ITEM__"},
+        {"from": "__TAX_ITEM__", "to": "__TAX_DOCUMENT__"},
+        {"from": "__TAX_ITEM__", "to": "__TAX_ITEM__"}
+      ]
+    },
+    "RELATED": {
+      "desc": "关联文件（方向=源→目标，来自 fgk 关联接口）",
+      "pairs": [
+        {"from": "__TAX_DOCUMENT__", "to": "__TAX_DOCUMENT__"}
+      ]
+    },
+    "HAS_INTERPRETATION": {
+      "desc": "文件→文字解读",
+      "pairs": [
+        {"from": "__TAX_DOCUMENT__", "to": "__TAX_INTERPRETATION__"}
+      ]
+    },
+    "HAS_GUIDANCE": {
+      "desc": "文件→指引",
+      "pairs": [
+        {"from": "__TAX_DOCUMENT__", "to": "__TAX_GUIDANCE__"}
+      ]
+    },
+    "HAS_ATTACHMENT": {
+      "desc": "文件→附件（只存名字+URL，不下载正文）",
+      "pairs": [
+        {"from": "__TAX_DOCUMENT__", "to": "__TAX_ATTACHMENT__"}
+      ]
+    }
+  },
+  "indexes": {
+    "title": "title_vector",
+    "content": "content_vector"
+  }
+}

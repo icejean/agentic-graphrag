@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+
+# Jupyter / pytest
+.ipynb_checkpoints/
+.pytest_cache/
+
+# 发布产物（.md 为源）
+*.docx
+
+# 本地凭据（密钥只经外部 .datasources.json / 后端凭证文件读取，绝不入库）
+.env
+.datasources.json
+*.pem
+*.key
+
+# 系统
+.DS_Store

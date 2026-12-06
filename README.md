@@ -1,0 +1,109 @@
+# Agentic GraphRAG：从单体优化到确定性治理
+
+> **Agentic GraphRAG: From Monolithic Optimization to Deterministic Governance — the main driver and trust guarantee for *stably* exceeding experts**
+
+本仓库是论文 **《从单体优化到确定性治理：Agentic GraphRAG 稳定超专家的主驱动与信任保证》** 的源码与数据，覆盖税收法规知识图谱的完整建图管线、两档（轻/重）MCP 适配器、评测体系与全量证据。
+
+论文正文见 [`paper/graphrag-paper-draft-v3.md`](paper/graphrag-paper-draft-v3.md)（中文定稿）。
+
+---
+
+## 一句话主张
+
+大语言模型的非确定性是高精度领域落地的根本障碍，任何采样参数都无法在单体内部消除它。本文在税收法规知识图谱上实证：
+
+- **① 确定性治理是质量的主驱动**——把领域检索经验外部化为 `notes.md` 客观规则（「语义编程」的「超参数调优」），把 Pilot 结论层准确率从 90.9%（带轮间非确定）稳定收敛到 100%。
+- **② 独立验证是确定性的兜底措施和信任保证，而非「更准」**——baseline 推高后重档不再显著改变准确率（100 题 round3：轻 95% / 重 96%，差 1 点不显著），却交付「经过独立核验的答案」。
+
+一句话 novelty：**让确定性计算引擎反向验证概率性检索引擎**——用 Cypher 确定性重算核验 GraphRAG 的检索与答案。
+
+与已发表的《Multi-engine Joint State Data Analysis》(arXiv:2611.00807) 互补：前者精确**计算**结构化数据，本文精确**检索**运用业务知识；两者共享同一套 **M+S 运作机制**（M=多轮自主迭代、S=一次性注入）。
+
+---
+
+## 仓库结构
+
+```
+agentic-graphrag/
+├── paper/                  # 论文 + 设计文档
+│   ├── graphrag-paper-draft-v3.md    ← 中文定稿（第三稿）
+│   ├── graphrag-kgadapter-dev-guide.md
+│   └── ...                # 架构、2026 进展
+├── code/
+│   ├── mcp/                # 税收法规 KGAdapter（两档 MCP 服务器）
+│   │   ├── core.py heavy_tier.py light_tier.py schema.py
+│   │   ├── graphrag_agent.py taxregulation_mcp_server.py
+│   │   ├── switch/         # 轻/重档切换 + 两档 prompt
+│   │   └── tests/          # 单测 + 集成 + 两档 e2e（含深圳 e2e）
+│   └── pipeline/           # KG 建图 + 评测管线（67 个脚本 + schema.sql）
+│       ├── crawler.py clause_parser.py build_graph.py build_embedding.py …  # 建图链
+│       ├── ragas_eval.py bonus_metric.py exceeds_expert_eval.py trust_axis_recompute.py …  # 评测链
+│       └── schema.sql      # MySQL tax_regulation 库结构
+├── data/
+│   ├── qa_gold.json        # 评测 gold 全集（2000 条，含质量标注）
+│   ├── benchmark/          # 抽样基准（100 题 / 20 题 / 信任轴 / 确定性）
+│   └── resources/          # tax_regulation_notes.md + schema.json（「S 锚点」）
+├── specs/                  # 11 份 SPEC（建图/两档 MCP/ragas/超专家/…）
+└── results/                # 全量评测证据
+    ├── 20q-eval-report.md  # 20 题两档测评报告
+    ├── trust-axis-*.md     # 信任轴（确定性轴）结果
+    ├── round1/ round2/ round3/         # 100 题 × 3 轮逐题结果
+    ├── ragas_eval_out/                  # ragas 评估逐题产物
+    └── pass3_*/                          # pass@3 逐题结果（信任轴）
+```
+
+每个文件的详细用途见 [`MANIFEST.md`](MANIFEST.md)。
+
+---
+
+## 两档架构
+
+| | 轻档（light tier） | 重档（heavy tier） |
+|---|---|---|
+| 主 Agent（Harness） | 自生成 + 自验证 | 独立验证 |
+| 辅 Agent（LangGraph） | 无 | 生成 |
+| 定位 | 单 Agent 基线 | 生成/验证分离（外证） |
+
+- **契约六件**：MCP 适配器返回可溯源的结构化契约 `answer / in_domain / confidence / retrieval_state / call_trace / cost`。
+- **时空护栏**：文件的 `region / level / source / effect_level` 属性，防止「引废止文件当现行依据、引当前文件处理历史问题」。
+- **确定性来源的主从二分**：治理（过程侧）做质量、验证（输出侧）做信任。
+
+---
+
+## 数据
+
+`data/qa_gold.json` 为评测 gold 全集 **2000 条**，三源均为官方税务局网站公开内容（无版权问题）：
+
+| source | 数量 | 出处 |
+|---|---|---|
+| `fgk` | 571 | fgk.chinatax.gov.cn 法规库「关联政策问答」 |
+| `guangdong` | 1099 | guangdong.chinatax.gov.cn「政策文件 > 热点问答」 |
+| `shenzhen` | 323 | shenzhen.chinatax.gov.cn「政策文件 > 热点问答」 |
+| `constructed` | 7 | 题面修正（补地域/钉时间） |
+
+每条的字段含 `answer_type`（binary/semantic/numeric/list）、`region`（全国/广东省/深圳市）、`gold_qualified`（质量门槛 1281 通过）、`gold_outdated`（110 条时效性专项，用于时空护栏测试）。质量门槛与分层抽样规范见 [`specs/gold-curation-spec.md`](specs/gold-curation-spec.md)。
+
+---
+
+## 复现
+
+完整复现需要以下运行时环境（均不包含在本仓库）：
+
+1. **Neo4j 图数据库** `tax_regulation`：由 `code/pipeline/` 建图链从公开法规源构建（`build_graph.py` + `build_embedding.py`，bge-m3 向量）。
+2. **MySQL 数据库** `tax_regulation`：含 `documents` 等表；`qa_gold` 表已导出为 `data/qa_gold.json`，可 `INSERT` 回填。
+3. **DeepSeek API**：密钥经本地 `.datasources.json` 或后端凭证文件读取（见 `code/mcp/config.py`），**绝不入库**。
+4. **DataAI Portal 运行环境（完全复现必需）**：两档架构的 Harness Agent（外层编排 / 独立验证）运行在 **DataAI Portal + DeepSeek Harness / OpenClaw 后端**之上。DataAI Portal 目前**不开源**；部分复现可参考开源版 [DataAI](https://github.com/icejean/dataai_with_jupyterlab_and_rstudio)了解更多，并需自行实现 **MCP Cypher 执行引擎**（即「确定性重算核验 GraphRAG 检索」所依赖的确定性计算通道）。
+
+评测入口：
+
+- 两档基准：`code/pipeline/exceeds_expert_eval.py`（超专家测评，标准见 `specs/exceeds-expert-spec.md`）
+- ragas 四层指标：`code/pipeline/ragas_eval.py`（标准见 `specs/ragas-exceeds-gold-spec.md`）
+- 信任轴/确定性：`code/pipeline/trust_axis_recompute.py`
+
+---
+
+## 许可
+
+代码与数据均采用 [MIT License](LICENSE)。税收法规条文与热点问答为官方公开内容，无版权问题。
+
+论文作者：Jean Ye（[@icejean](https://github.com/icejean)）。

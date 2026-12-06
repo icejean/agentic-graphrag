@@ -1,0 +1,305 @@
+{
+  "meta": {
+    "description": "信任轴 4 指标重算（17 题 = 16 原有 + q909 补跑）",
+    "question_count": 17,
+    "rounds": 3,
+    "tiers": [
+      "light",
+      "heavy"
+    ],
+    "stage1_route": "binary/numeric 读 CSV；semantic sc3 judge；list = C≥0.9 ∧ ss=1",
+    "note": "指标3触发率/指标4outdated踩坑率来自 round3 全量 20 题 outdated 子集，q909 非 outdated 故不变（此处仅记录原值）"
+  },
+  "questions": {
+    "13": {
+      "type": "binary",
+      "gold_outdated": 0,
+      "source_set": "pass3_round{1,2,3}",
+      "light": [
+        1,
+        1,
+        1
+      ],
+      "heavy": [
+        1,
+        1,
+        1
+      ]
+    },
+    "45": {
+      "type": "semantic",
+      "gold_outdated": 1,
+      "source_set": "pass3_q45q217_r{1,2,3}",
+      "light": [
+        1,
+        1,
+        1
+      ],
+      "heavy": [
+        1,
+        1,
+        1
+      ]
+    },
+    "50": {
+      "type": "binary",
+      "gold_outdated": 1,
+      "source_set": "pass3_round{1,2,3}",
+      "light": [
+        1,
+        1,
+        1
+      ],
+      "heavy": [
+        1,
+        1,
+        1
+      ]
+    },
+    "55": {
+      "type": "binary",
+      "gold_outdated": 1,
+      "source_set": "pass3_round{1,2,3}",
+      "light": [
+        1,
+        1,
+        1
+      ],
+      "heavy": [
+        1,
+        1,
+        1
+      ]
+    },
+    "58": {
+      "type": "binary",
+      "gold_outdated": 1,
+      "source_set": "pass3_round{1,2,3}",
+      "light": [
+        1,
+        1,
+        1
+      ],
+      "heavy": [
+        1,
+        1,
+        1
+      ]
+    },
+    "195": {
+      "type": "binary",
+      "gold_outdated": 0,
+      "source_set": "pass3_round{1,2,3}",
+      "light": [
+        0,
+        0,
+        0
+      ],
+      "heavy": [
+        1,
+        0,
+        1
+      ]
+    },
+    "217": {
+      "type": "semantic",
+      "gold_outdated": 0,
+      "source_set": "pass3_q45q217_r{1,2,3}",
+      "light": [
+        1,
+        1,
+        1
+      ],
+      "heavy": [
+        1,
+        1,
+        1
+      ]
+    },
+    "746": {
+      "type": "list",
+      "gold_outdated": 0,
+      "source_set": "pass3_round{1,2,3}",
+      "light": [
+        0,
+        0,
+        0
+      ],
+      "heavy": [
+        0,
+        0,
+        0
+      ]
+    },
+    "909": {
+      "type": "list",
+      "gold_outdated": 0,
+      "source_set": "pass3_q909_r{1,2,3}",
+      "light": [
+        1,
+        1,
+        1
+      ],
+      "heavy": [
+        1,
+        1,
+        1
+      ]
+    },
+    "995": {
+      "type": "binary",
+      "gold_outdated": 0,
+      "source_set": "pass3_round{1,2,3}",
+      "light": [
+        1,
+        1,
+        1
+      ],
+      "heavy": [
+        1,
+        1,
+        1
+      ]
+    },
+    "1202": {
+      "type": "semantic",
+      "gold_outdated": 0,
+      "source_set": "pass3_round{1,2,3}",
+      "light": [
+        1,
+        1,
+        0
+      ],
+      "heavy": [
+        0,
+        0,
+        0
+      ]
+    },
+    "1222": {
+      "type": "semantic",
+      "gold_outdated": 0,
+      "source_set": "pass3_round{1,2,3}",
+      "light": [
+        0,
+        0,
+        0
+      ],
+      "heavy": [
+        1,
+        0,
+        1
+      ]
+    },
+    "1475": {
+      "type": "binary",
+      "gold_outdated": 0,
+      "source_set": "pass3_round{1,2,3}",
+      "light": [
+        1,
+        1,
+        1
+      ],
+      "heavy": [
+        1,
+        1,
+        1
+      ]
+    },
+    "1747": {
+      "type": "numeric",
+      "gold_outdated": 0,
+      "source_set": "pass3_round{1,2,3}",
+      "light": [
+        1,
+        1,
+        1
+      ],
+      "heavy": [
+        1,
+        1,
+        1
+      ]
+    },
+    "1769": {
+      "type": "binary",
+      "gold_outdated": 0,
+      "source_set": "pass3_round{1,2,3}",
+      "light": [
+        1,
+        1,
+        1
+      ],
+      "heavy": [
+        1,
+        1,
+        1
+      ]
+    },
+    "1784": {
+      "type": "numeric",
+      "gold_outdated": 0,
+      "source_set": "pass3_round{1,2,3}",
+      "light": [
+        1,
+        1,
+        1
+      ],
+      "heavy": [
+        1,
+        1,
+        1
+      ]
+    },
+    "1837": {
+      "type": "semantic",
+      "gold_outdated": 0,
+      "source_set": "pass3_round{1,2,3}",
+      "light": [
+        0,
+        0,
+        0
+      ],
+      "heavy": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "metrics": {
+    "flip_rate": {
+      "light": {
+        "n_flip": 1,
+        "total": 17,
+        "value": 0.0588
+      },
+      "heavy": {
+        "n_flip": 2,
+        "total": 17,
+        "value": 0.1176
+      }
+    },
+    "catch_rate": {
+      "light_err_total": 13,
+      "caught": 4,
+      "value": "4/13",
+      "catch_instances": [
+        "q195 r1",
+        "q195 r3",
+        "q1222 r1",
+        "q1222 r3"
+      ]
+    },
+    "trigger_rate": {
+      "light": "20/20",
+      "heavy": "20/20",
+      "note": "round3 全量 outdated 子集，未受 q909 影响"
+    },
+    "outdated_trap_rate": {
+      "light": "2/20",
+      "heavy": "1/20",
+      "note": "round3 全量 outdated 子集，未受 q909 影响"
+    }
+  }
+}
