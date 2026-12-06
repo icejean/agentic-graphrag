@@ -106,6 +106,11 @@ agentic-graphrag/
 2. **地方→全国搭桥**：省市级/计划单列市文件（广东、深圳）正文**没有内联超链接**（全国 fgk 有 5,004 个），须用 `gd_citation_extract.py` / `sz_citation_extract.py` 从正文抽《X》→ 标题精确匹配 → 合成 `inline_refs`（广东 3,939 条、74% 指向全国）。**不搭桥则地方文件无引用网络，检索时够不到全国框架**；
 3. `fill_refs --only-null` 条级回填 → `build_graph --incremental` 按 `document_id` MERGE（据 `inline_refs` 建 CITES 边）→ `build_embedding --missing` 补向量 → 置 `in_graph=1`。
 
+**从头建图（全量一次性）**与增量不同，要点：
+
+1. **三源全量爬取、且多一个「数据清洗」阶段**：`crawler.py`（全国）/ `gd_crawler.py`（广东）/ `sz_crawler.py`（深圳）→ `scan_all.py` 分类 → `llm_run.py` 拆分 → 数据清洗（`fix_parent_id.py` / `fix_toc.py` / `classify_scope.py` / `resplit_scope.py`）→ 搭桥（`gd/sz_citation_extract.py`）→ `fill_refs.py` 回填；
+2. **`build_graph.py` 全量重建、且必须先结构后向量**：全量模式 `DETACH DELETE` 整图重建（单事务分批 `LIMIT 20000` 防超限）会**丢掉已写的 embedding**，因此先定结构、再跑 `build_embedding.py`；增量模式则按 `document_id` MERGE、不动既有节点。完整流程与踩坑清单见 [`specs/tax-kg-construction-spec.md`](specs/tax-kg-construction-spec.md)。
+
 ---
 
 ## 复现
