@@ -44,14 +44,14 @@
 | `taxregulation_mcp_server.py` | MCP server 入口（注册工具、契约六件 `answer/in_domain/confidence/retrieval_state/call_trace/cost`） |
 | `REGISTER.md` | MCP 注册说明 |
 
-### switch/ — 档位切换
+### switch/ — 档位切换（OpenClaw + DeepSeek Harness 双后端）
 
 | 文件 | 作用 |
 |---|---|
-| `switch_taxregulation_mode.py` | 切换轻/重档：MCP 注册 + 提示词（persona + notes）一起切 |
-| `prompts/notes.light.md` / `notes.heavy.md` | 两档的 notes 提示词（检索经验，论文「S 锚点」运行时形态） |
-| `prompts/memory.light.md` / `memory.heavy.md` | 两档的记忆/上下文提示词 |
-| `prompts/agents.light.md` / `agents.heavy.md` | 两档的 Agent persona 提示词 |
+| `switch_taxregulation_mode.py` | 切换轻/重档，一次切 5 处：OpenClaw（`openclaw.json` MCP 注册 + `MEMORY.md` 提示词）、DSH/DeepSeek Harness（`cordis.patch.yml` MCP 注册 + `AGENTS.md` 提示词）、共享 `tax_regulation_notes.md` |
+| `prompts/notes.light.md` / `notes.heavy.md` | 两档共享的 notes 提示词（检索经验，论文「S 锚点」运行时形态） |
+| `prompts/memory.light.md` / `memory.heavy.md` | OpenClaw 两档的 MEMORY 提示词 |
+| `prompts/agents.light.md` / `agents.heavy.md` | DSH（DeepSeek Harness）两档的 AGENTS 提示词 |
 
 ### tests/ — 测试
 
