@@ -1,6 +1,7 @@
 # 从单体优化到确定性治理：Agentic GraphRAG 稳定超专家的主驱动与信任保证
 
 > 状态：**草稿 v0.3（重写·第三稿）**｜日期：2026-12-04
+> 代码仓库：[icejean/agentic-graphrag](https://github.com/icejean/agentic-graphrag)
 > 依据：实证 [`20q-eval-report.md`](../dataai-test/data/tax_documents/20q-eval-report.md)、`exceeds_expert_eval_out.json`｜测评标准 [`exceeds-expert-spec.md`](../dataai-test/data/tax_documents/exceeds-expert-spec.md)
 > 上一版（v0.2，以「重档独立验证」为主线）已归档：`graphrag-paper-draft-v2.md`
 > **本稿与 v0.2 的主线不同**：v0.2 以「生成/验证分离的制衡」为叙事核心；本稿按实证结果改以「**确定性治理（notes.md）是质量主驱动**」为核心，独立验证（重档）重定位为「**信任保证**」（可审计、可交付、可负责）。
