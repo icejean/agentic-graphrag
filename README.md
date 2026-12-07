@@ -119,7 +119,7 @@ Python 依赖已冻结在 [`requirements.txt`](requirements.txt)（`pip install 
 
 完整复现需要以下运行时环境（均不包含在本仓库）：
 
-1. **Neo4j 图数据库** `tax_regulation`：由 `code/pipeline/` 建图链从公开法规源构建（`build_graph.py` + `build_embedding.py`，bge-m3 向量）。**也可直接下载已建好的图数据**（约 2GB）[`neo4j.dump`](https://jeanye.cn/tmp/neo4j.dump)，用 `neo4j-admin database load` 载入，跳过爬取 + 建图 + 向量化。**注**：Neo4j 社区版仅支持单库在线，此 dump 因此混入了少量无关的独立子图，**只有 `__TAX_*__` 标签（`__TAX_DOCUMENT__`/`__TAX_ITEM__`/`__TAX_INTERPRETATION__`/`__TAX_ATTACHMENT__`/`__TAX_GUIDANCE__`）才是税收法规域子图**。
+1. **Neo4j 图数据库** `tax_regulation`：由 `code/pipeline/` 建图链从公开法规源构建（`build_graph.py` + `build_embedding.py`，bge-m3 向量）。**也可直接下载已建好的图数据**（约 2GB）[`neo4j.dump`](https://jeanye.cn/tmp/neo4j.dump)，用 `neo4j-admin database load` 载入，跳过爬取 + 建图 + 向量化。dump 已清理为**纯税收法规域子图**，只含 `__TAX_*__` 六类标签（`__TAX_DOCUMENT__`/`__TAX_ITEM__`/`__TAX_INTERPRETATION__`/`__TAX_ATTACHMENT__`/`__TAX_GUIDANCE__`/`__TAX_REGULATION__`），无其它无关子图。
 2. **MySQL 数据库** `tax_regulation`：含 `documents` 等表；`qa_gold` 表已导出为 `data/qa_gold.json`，可 `INSERT` 回填。
 3. **DeepSeek API**：密钥经本地 `.datasources.json` 或后端凭证文件读取（见 `code/mcp/config.py`），**绝不入库**。
 4. **DataAI Portal 运行环境（完全复现必需）**：两档架构的 Harness Agent（外层编排 / 独立验证）运行在 **DataAI Portal + DeepSeek Harness / OpenClaw 后端**之上。DataAI Portal 目前**不开源**；部分复现可参考开源版 [DataAI](https://github.com/icejean/dataai_with_jupyterlab_and_rstudio)了解更多，并需自行实现 **MCP Cypher 执行引擎**（即「确定性重算核验 GraphRAG 检索」所依赖的确定性计算通道）。
