@@ -448,7 +448,7 @@ GraphRAG 与 Harness 的集成，按检索策略封装的完成度，可分**轻
 5. Multi agent retrieval validation and knowledge reasoning for enhanced retrieval augmented generation (MARCO). Scientific Reports 2026. DOI:10.1038/s41598-026-69002-7.
 6. Agentic Graph-RAG: A Multi-Agent Framework for Robust, Decomposed Multi-Hop Reasoning. ICCC 2025 (IEEE).
 7. CLAIR-Fin: An Adversarial Multi-Agent Framework for Claim-Level Verification and Adaptive Debate in Cross-Modal Financial QA. FinNLP@EMNLP 2026. arXiv:2608.13706.
-8. Deterministic by Default: Design Principles for Language Models inside Verification Harnesses. arXiv:2608.07946.
+8. Deterministic by Default: Design Principles for Language Models inside Verification Harnesses. Zenodo 21892964.
 9. Deterministic by Default: A Decision Cascade that Bounds the LLM Judge for High-Velocity Deployment of AI-Generated Code. Zenodo 20842679.
 10. Verification as an Architectural Layer for LLM Agents: A V-Model Design, and a Pilot Study of Its Deterministic Core. arXiv:2609.31937.
 11. Grounded Scaling: Why Agentic AI Needs Deterministic Environments. arXiv:2606.22495.

@@ -84,7 +84,7 @@ This paper uses two terms. The **orchestrator agent** is the Harness Agent: the 
 
 The paper then makes two claims about where determinism comes from.
 
-**Deterministic governance (governance determinism) is the main driver of quality.** Retrieval experience in a specific knowledge domain is moved from the LLM's implicit internal judgment on each call, into objective rules in notes.md that can be accumulated and governed. It fixes the error of "experience relying on implicit judgment", an error that happens before the answer is produced, so no mechanism that verifies an existing answer can catch it.
+**Deterministic governance (governance determinism) is the main driver of quality.** Retrieval experience in a specific knowledge domain is moved from the LLM's implicit internal judgment on each call, into objective rules in notes.md that can be accumulated and governed. It fixes the error of "experience relying on implicit judgment", an error that happens before the answer is produced, so no mechanism that verifies an existing answer can catch it in advance.
 
 **Independent verification (verification determinism) is the guarantee of trust.** The generator agent produces an answer, and the orchestrator agent verifies it independently by re-running the query, deduplicating, and scanning the text. Once governance lifts the baseline to 95%–96%, verification no longer changes accuracy by a statistically significant margin. Its value is not "more accuracy". Its value is that it upgrades the answer from "correct" to "correct and independently verified". That upgrade is the structural precondition for an answer that is auditable, deliverable, and accountable.
 
@@ -132,7 +132,7 @@ On the academic side, there are three contributions at three levels: theory, met
 
 **Distinction 3: "multi-agent verification" versus MACV/VERITAS.** Those works build dedicated fact-checking, validator, and critic agents that run preset procedures for fact-level checking. This paper's verifier is not a dedicated verification agent but a general Harness, and verification emerges from its autonomous iteration rather than from a preset function.
 
-**Distinction 4: "governance determinism" versus "decision-determinism".** *Deterministic by Default* holds that behavior written in a prompt is a model property, while behavior written in code is a system property. Its sibling work uses a deterministic ensemble to judge ALLOW, DENY, or ABSTAIN, with the LLM doing only blocking-only veto. This paper's deterministic governance sits between the two. It externalizes domain retrieval experience from LLM self-assessment into objective rules in notes.md, but still has the LLM honor the prompt and execute. This is cheaper and more general than a code gate, and more deterministic than self-assessment. It is the third notch on the spectrum of self-assessment, objective rules, and code gate, developed in §3.2.
+**Distinction 4: "governance determinism" versus "decision-determinism".** *Deterministic by Default* holds that behavior written in a prompt is a model property, while behavior written in code is a system property. Its sibling work uses a deterministic ensemble to judge ALLOW, DENY, or ABSTAIN, with the LLM doing only blocking-only veto. This paper's deterministic governance sits between the two. It externalizes domain retrieval experience from LLM self-assessment into objective rules in notes.md, but still has the LLM follow the prompt and execute. This is cheaper and more general than a code gate, and more deterministic than self-assessment. It is the third notch on the spectrum of self-assessment, objective rules, and code gate, developed in §3.2.
 
 ---
 
@@ -179,7 +179,7 @@ From the standpoint of machine-learning methodology, notes.md is the counterpart
 
 The paper therefore lifts deterministic governance from a prompt-engineering trick into a tuning interface with theoretical grounding. "Tuning" an Agentic GraphRAG is not tuning model weights; it is externalizing domain experience into objective notes.md rules that are auditable, versionable, and continuously accumulable in use. Its substance is hyperparameter tuning. The "violation → externalization → re-run" loop in §5.4 is how this tuning interface runs in the tax domain.
 
-An honest boundary on positioning: the notes.md rules are objective classifications and objective constraints, but they are still written in the prompt and executed by the LLM honoring that prompt. They are not code-level gates. By the transfer law of *Deterministic by Default*, they remain model properties and do not satisfy by-construction determinism. The paper places them as the middle notch on the spectrum of self-assessment, objective rules, and code gate: more deterministic than self-assessment, and cheaper and more general than a code gate.
+An honest boundary on positioning: the notes.md rules are objective classifications and objective constraints, but they are still written in the prompt and executed by the LLM following that prompt. They are not code-level gates. By the transfer law of *Deterministic by Default*, they remain model properties and do not satisfy by-construction determinism. The paper places them as the middle notch on the spectrum of self-assessment, objective rules, and code gate: more deterministic than self-assessment, and cheaper and more general than a code gate.
 
 ### 3.3 Independent verification (verification determinism): from "catching errors" to "trust"
 
@@ -454,7 +454,7 @@ This paper complements the published *Multi-engine Joint State Data Analysis*. T
 5. Multi agent retrieval validation and knowledge reasoning for enhanced retrieval augmented generation (MARCO). Scientific Reports 2026. DOI:10.1038/s41598-026-69002-7.
 6. Agentic Graph-RAG: A Multi-Agent Framework for Robust, Decomposed Multi-Hop Reasoning. ICCC 2025 (IEEE).
 7. CLAIR-Fin: An Adversarial Multi-Agent Framework for Claim-Level Verification and Adaptive Debate in Cross-Modal Financial QA. FinNLP@EMNLP 2026. arXiv:2608.13706.
-8. Deterministic by Default: Design Principles for Language Models inside Verification Harnesses. arXiv:2608.07946.
+8. Deterministic by Default: Design Principles for Language Models inside Verification Harnesses. Zenodo 21892964.
 9. Deterministic by Default: A Decision Cascade that Bounds the LLM Judge for High-Velocity Deployment of AI-Generated Code. Zenodo 20842679.
 10. Verification as an Architectural Layer for LLM Agents: A V-Model Design, and a Pilot Study of Its Deterministic Core. arXiv:2609.31937.
 11. Grounded Scaling: Why Agentic AI Needs Deterministic Environments. arXiv:2606.22495.
