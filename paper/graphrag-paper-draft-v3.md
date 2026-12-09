@@ -471,7 +471,7 @@ GraphRAG 与 Harness 的集成，按检索策略封装的完成度，可分**轻
 
 26. Agentic GraphRAG Kit. GitHub: MarcelLeon/agentic-graphrag-kit.
 27. Memgraph MCP server (mcp-memgraph). Memgraph.
-28. Neo4j + Google ADK (Agent Development Kit) GraphRAG 集成.
+28. Neo4j + Google ADK (Agent Development Kit) GraphRAG integration.
 29. JetBrains: We Gave AI Agents a Live Jupyter Kernel in PyCharm. JetBrains Blog 2026.
 30. Snowflake Cortex Agents / Cortex Code Agent SDK / Notebooks.
 
