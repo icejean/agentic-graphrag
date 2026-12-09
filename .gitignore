@@ -17,3 +17,11 @@ __pycache__/
 
 # 系统
 .DS_Store
+
+# LaTeX 编译产物
+*.aux
+*.log
+*.bbl
+*.blg
+*.out
+*.synctex.gz
