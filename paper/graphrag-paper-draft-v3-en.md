@@ -269,7 +269,7 @@ The two tiers reach 95% and 96% accuracy on difficult tax-domain hot Q&A. The li
 | Exceeds-expert rate (correct ∧ ≥3 dims exceed ∧ ss=1) | 94/100 = 0.94 | 91/100 = 0.91 |
 | Guardrail-violation rate (lower is better) | 5/100 = 0.05 | 3/100 = 0.03 |
 
-**A reporting note.** ss and traceability are boolean gates with no variance, so they are reported as boolean proportions. R and C are continuous values with variance, and the table reports the proportion exceeding the threshold (R>1, C≥0.9). Their continuous values should be reported by answer_type as median plus IQR. The "richness R 0.989/0.990" is a boolean proportion, since R>1 is almost always true and carries little information; it does not mean the R values are indistinguishable. In the pilot, q34's light tier has R=19 and the heavy tier R=31, a factor of nearly 1.6.
+**A reporting note.** ss and traceability are boolean gates with no variance, so they are reported as boolean proportions. R and C are continuous values with variance, and the table reports the proportion exceeding the threshold (R>1, C≥0.9). Their continuous values should be reported by answer_type as median plus IQR. The "richness R 0.989/0.990" is a boolean proportion, since R>1 is almost always true and carries little information; it does not mean the R values are indistinguishable. In the pilot, q1503's light tier has R=5.8 and the heavy tier R=9.5, a factor of about 1.6.
 
 Three key interpretations follow.
 
