@@ -24,7 +24,34 @@
 \maketitle
 
 \begin{abstract}
-The non-determinism of large language models is the fundamental obstacle to deploying them in high-precision domains such as finance, law, medicine, and education, and no sampling parameter can remove it from inside a monolithic model. What these domains need is not a probably correct answer but a deterministic one that is deliverable, auditable, and accountable. On a tax-regulation knowledge graph, this paper uses a two-stage evaluation framework to quantify "stably exceeding experts": a light tier with a single agent and a heavy tier that separates generation from verification reach 95% and 96% accuracy respectively, at SOTA level on difficult tax-domain Q&A. The key is where this accuracy comes from and what remains beyond it. First, deterministic governance is the main driver of quality. Externalizing domain retrieval experience into objective rules in notes.md is an empirical demonstration of hyperparameter tuning in semantic programming, and it stably lifts the Pilot conclusion-layer accuracy from 90.9%, with run-to-run non-determinism, to 100%. Second, independent verification is a backstop for determinism and a trust guarantee, not more accuracy. Once the baseline is raised, the heavy tier no longer significantly changes accuracy, yet it delivers independently verified answers, which is the source of confidence and trust. This paper complements the published Multi-engine Joint State Data Analysis, which precisely computes structured data, whereas this paper precisely retrieves and applies business knowledge. Sharing the same M+S operating mechanism, it lets a deterministic computation engine verify a probabilistic retrieval engine in reverse: Cypher recomputation checks GraphRAG's retrieval and answers, clearing the twin bottlenecks of computation and retrieval for high-precision AI deployment.
+The non-determinism of large language models is the fundamental obstacle
+to deploying them in high-precision domains such as finance, law,
+medicine, and education, and no sampling parameter can remove it from
+inside a monolithic model. What these domains need is not a probably
+correct answer but a deterministic one that is deliverable, auditable,
+and accountable. On a tax-regulation knowledge graph, this paper builds
+a light tier with a single agent and a heavy tier that separates
+generation from verification, and evaluates both with a two-stage
+framework to quantify ``stably exceeding experts''. The two tiers reach
+95\% and 96\% accuracy respectively, at SOTA level on difficult
+tax-domain Q\&A. The key is where this accuracy comes from and what
+remains beyond it. First, deterministic governance is the main driver of
+quality. Externalizing domain retrieval experience into objective rules
+in notes.md is an empirical demonstration of hyperparameter tuning in
+semantic programming, and it stably lifts the Pilot conclusion-layer
+accuracy from 90.9\%, with run-to-run non-determinism, to 100\%. Second,
+independent verification is a backstop for determinism and a trust
+guarantee, not more accuracy. Once the baseline is raised, the heavy
+tier no longer significantly changes accuracy, yet it delivers
+independently verified answers, which is the source of confidence and
+trust. This paper complements the published \emph{Multi-engine Joint
+State Data Analysis} (arXiv:2611.00807), which precisely computes
+structured data, whereas this paper precisely retrieves and applies
+business knowledge. Sharing the same M+S operating mechanism, it lets a
+deterministic computation engine verify a probabilistic retrieval engine
+in reverse: Cypher recomputation checks GraphRAG's retrieval and
+answers, clearing the twin bottlenecks of computation and retrieval for
+high-precision AI deployment.
 \end{abstract}
 
 \section{Introduction}
@@ -61,19 +88,21 @@ standards. This knowledge is unstructured. It changes over time and
 across regions, and it carries hierarchy and citation relations. This is
 the domain of retrieval determinism.
 
-The author's earlier paper, \cite{multi-engine-joint-state}, solved the
-first problem. This paper solves the second: how to retrieve and apply
-large-scale business knowledge precisely inside an AI context. The two
-papers share the same M+S operating mechanism, and they meet in the
-super-context of DataAI Portal.
+The author's earlier paper, \emph{Multi-engine Joint State Data
+Analysis} \cite{multi-engine-joint-state}, solved the first problem.
+This paper solves the second: how to retrieve and apply large-scale
+business knowledge precisely inside an AI context. The two papers share
+the same M+S operating mechanism, and they meet in the super-context of
+DataAI Portal.
 
 \subsection{Monolithic optimization hits a ceiling, and it has a self-verification blind spot}
 
-GraphRAG is the mainstream attempt to make LLM question answering more
-deterministic. Recent variants all move in the same direction. KAG uses
-ontology constraints and logical reasoning to improve multi-hop ability.
-LightRAG uses a two-layer index to lower the cost of building the graph.
-Both try to make the GraphRAG monolith more accurate and faster.
+GraphRAG \cite{graphrag} is the mainstream attempt to make LLM question
+answering more deterministic. Recent variants all move in the same
+direction. KAG \cite{kag} uses ontology constraints and logical
+reasoning to improve multi-hop ability. LightRAG \cite{lightrag} uses a
+two-layer index to lower the cost of building the graph. Both try to
+make the GraphRAG monolith more accurate and faster.
 
 This path hits two ceilings.
 
@@ -235,29 +264,35 @@ Relation to this paper
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-GraphRAG monolithic optimization & \cite{kag,lightrag} & making GraphRAG
-itself more accurate/faster & orthogonal: this paper does no monolithic
-optimization, but ``governance + verification'' \\
-GraphRAG integrated with a Harness (division of labor) &
-\cite{agentic-graphrag-kit,memgraph-mcp,neo4j-adk} & GraphRAG as the
+GraphRAG monolithic optimization & KAG \cite{kag}, LightRAG
+\cite{lightrag} & making GraphRAG itself more accurate/faster &
+orthogonal: this paper does no monolithic optimization, but ``governance
++ verification'' \\
+GraphRAG integrated with a Harness (division of labor) & Agentic
+GraphRAG Kit \cite{agentic-graphrag-kit}, Memgraph MCP
+\cite{memgraph-mcp}, Neo4j ADK \cite{neo4j-adk} & GraphRAG as the
 retrieval tool, Harness orchestrating & only ``division of labor'', no
 ``verification'' \\
-Multi-agent verification (checks-and-balances) &
-\cite{macv,veritas,marco,agentic-graphrag,clair-fin} & dedicated
+Multi-agent verification (checks-and-balances) & MACV \cite{macv},
+VERITAS \cite{veritas}, MARCO \cite{marco}, Agentic Graph-RAG
+\cite{agentic-graphrag}, CLAIR-Fin \cite{clair-fin} & dedicated
 verification agents + preset procedures + fact-level checking & closest,
 but the verifier / object / independence differ (\S\ 2.2) \\
-Verification determinism (theory) &
-\cite{dbb-principles,verification-architectural-layer,grounded-scaling}
-& deterministic code does the verification, the model only proposes &
-most overlap (\S\ 2.2-\textcircled{1}, \S\ 2.2-\textcircled{4}) \\
-LLM answer evaluation & \cite{ragas,dece,nmiss,llm-as-judge} &
-reference-based metrics measuring ``alignment with the reference'' &
-this paper shows they systematically fail on ``beyond-reference''
-answers, and offers a two-stage + mechanical-dimension solution (\S\ 4) \\
-Exceeds-expert baseline evaluation &
-\cite{easl,clever,healthbench,legalbench} & evaluating LLMs against
-human-expert baselines (MCQ accuracy / expert blind review / rubric) &
-all are ``alignment with experts'' evaluations; none quantifies
+Verification determinism (theory) & \emph{Deterministic by Default}
+\cite{dbb-principles}, \emph{Verification as Architectural Layer}
+\cite{verification-architectural-layer}, \emph{Grounded Scaling}
+\cite{grounded-scaling} & deterministic code does the verification, the
+model only proposes & most overlap (\S\ 2.2-\textcircled{1}, \S\ 2.2-\textcircled{4}) \\
+LLM answer evaluation & RAGAS \cite{ragas}, DeCE \cite{dece}, NMISS
+\cite{nmiss}, LLM-as-judge \cite{llm-as-judge} & reference-based metrics
+measuring ``alignment with the reference'' & this paper shows they
+systematically fail on ``beyond-reference'' answers, and offers a
+two-stage + mechanical-dimension solution (\S\ 4) \\
+Exceeds-expert baseline evaluation & EASL \cite{easl}, CLEVER
+\cite{clever}, HealthBench \cite{healthbench}, LegalBench
+\cite{legalbench} & evaluating LLMs against human-expert baselines (MCQ
+accuracy / expert blind review / rubric-based scoring) & all are
+``alignment with experts'' evaluations; none quantifies
 multi-dimensional ``beyond-gold'' quality, and none has a
 spatio-temporal guardrail risk dimension \\
 \end{longtable}
@@ -265,45 +300,48 @@ spatio-temporal guardrail risk dimension \\
 \subsection{Four distinctions from the closest work}
 
 \textbf{Distinction 1: ``verification determinism'' versus
-``decision-determinism''.} \cite{dbb-principles} proposes
-``decision-determinism''. Behavior written into a prompt is a property
-of the model, and it is lost when the backbone changes. Behavior written
-into code is a property of the system, and it is transmitted by
-construction. This paper agrees that determinism should not be parasitic
-on generation, but it differs on the vehicle of verification. The
-mainstream view uses deterministic code to verify, with the model only
-proposing. This paper instead lets a general Harness Agent verify
-through autonomous iteration.
+``decision-determinism''.} \emph{Deterministic by Default}
+\cite{dbb-principles} proposes ``decision-determinism''. Behavior
+written into a prompt is a property of the model, and it is lost when
+the backbone changes. Behavior written into code is a property of the
+system, and it is transmitted by construction. This paper agrees that
+determinism should not be parasitic on generation, but it differs on the
+vehicle of verification. The mainstream view uses deterministic code to
+verify, with the model only proposing. This paper instead lets a general
+Harness Agent verify through autonomous iteration.
 
 \textbf{Distinction 2: ``self/external verification'' versus
-``independence is the active ingredient''.} \cite{agent-reliability}
-concludes that a verifier using the same model is nearly useless, so
-independence must come from switching models. This paper's empirical
-results point the other way. Different systems built on the same model,
-with different roles, contexts, and tool isolation, can form effective
-checks and balances. The contradiction comes from different definitions
-of ``independence''. This paper means independence of systems, not of
+``independence is the active ingredient''.} \emph{Where Does Agent
+Reliability Come From} \cite{agent-reliability} concludes that a
+verifier using the same model is nearly useless, so independence must
+come from switching models. This paper's empirical results point the
+other way. Different systems built on the same model, with different
+roles, contexts, and tool isolation, can form effective checks and
+balances. The contradiction comes from different definitions of
+``independence''. This paper means independence of systems, not of
 models.
 
 \textbf{Distinction 3: ``multi-agent verification'' versus
-MACV/VERITAS.} Those works build dedicated fact-checking, validator, and
-critic agents that run preset procedures for fact-level checking. This
-paper's verifier is not a dedicated verification agent but a general
-Harness, and verification emerges from its autonomous iteration rather
-than from a preset function.
+MACV/VERITAS.} Those works
+\cite{macv,veritas,marco,agentic-graphrag,clair-fin} build dedicated
+fact-checking, validator, and critic agents that run preset procedures
+for fact-level checking. This paper's verifier is not a dedicated
+verification agent but a general Harness, and verification emerges from
+its autonomous iteration rather than from a preset function.
 
 \textbf{Distinction 4: ``governance determinism'' versus
-``decision-determinism''.} \cite{dbb-principles} holds that behavior
-written in a prompt is a model property, while behavior written in code
-is a system property. Its sibling work \cite{dbb-cascade} uses a
-deterministic ensemble to judge ALLOW, DENY, or ABSTAIN, with the LLM
-doing only blocking-only veto. This paper's deterministic governance
-sits between the two. It externalizes domain retrieval experience from
-LLM self-assessment into objective rules in notes.md, but still has the
-LLM follow the prompt and execute. This is cheaper and more general than
-a code gate, and more deterministic than self-assessment. It is the
-third notch on the spectrum of self-assessment, objective rules, and
-code gate, developed in \S\ 3.2.
+``decision-determinism''.} \emph{Deterministic by Default}
+\cite{dbb-principles} holds that behavior written in a prompt is a model
+property, while behavior written in code is a system property. Its
+sibling work \cite{dbb-cascade} uses a deterministic ensemble to judge
+ALLOW, DENY, or ABSTAIN, with the LLM doing only blocking-only veto.
+This paper's deterministic governance sits between the two. It
+externalizes domain retrieval experience from LLM self-assessment into
+objective rules in notes.md, but still has the LLM follow the prompt and
+execute. This is cheaper and more general than a code gate, and more
+deterministic than self-assessment. It is the third notch on the
+spectrum of self-assessment, objective rules, and code gate, developed
+in \S\ 3.2.
 
 
 
@@ -362,8 +400,8 @@ When this experience stays inside the LLM's internal judgment, it drifts
 from call to call, and a confident but wrong model can turn it against
 itself. This kind of error happens before the answer is produced, so
 independent verification cannot fix it. Verification checks the answer
-that exists; it cannot check whether the search should have happened, or
-by what rules.
+that exists; it cannot check whether a web search should have happened,
+or by what rules.
 \end{quote}
 
 Governance externalizes this experience into objective rules written in
@@ -472,11 +510,12 @@ domain.
 An honest boundary on positioning: the notes.md rules are objective
 classifications and objective constraints, but they are still written in
 the prompt and executed by the LLM following that prompt. They are not
-code-level gates. By the transfer law of \cite{dbb-principles}, they
-remain model properties and do not satisfy by-construction determinism.
-The paper places them as the middle notch on the spectrum of
-self-assessment, objective rules, and code gate: more deterministic than
-self-assessment, and cheaper and more general than a code gate.
+code-level gates. By the transfer law of \emph{Deterministic by Default}
+\cite{dbb-principles}, they remain model properties and do not satisfy
+by-construction determinism. The paper places them as the middle notch
+on the spectrum of self-assessment, objective rules, and code gate: more
+deterministic than self-assessment, and cheaper and more general than a
+code gate.
 
 \subsection{Independent verification (verification determinism): from ``catching errors'' to ``trust''}
 
@@ -531,12 +570,12 @@ that it is useless; it is a shift in its value.
   of defense for when governance fails.
 \item
   \textbf{The architectural guarantee matters only when governance
-  fails.} Governance rules age, develop gaps, and lag behind policy.
-  Independent verification does not depend on whether the rules are
-  remembered correctly. It depends on the structural fact that the two
-  systems' blind spots do not overlap. When governance fails, the heavy
-  tier can still turn a consistently wrong answer back into a verifiable
-  one.
+  fails.} Governance rules age, develop coverage gaps, and lag behind
+  policy. Independent verification does not depend on whether the rules
+  are remembered correctly. It depends on the structural fact that the
+  two systems' blind spots do not overlap. When governance fails, the
+  heavy tier can still turn a consistently wrong answer back into a
+  verifiable one.
 \end{itemize}
 
 In one sentence: deterministic governance decides the quality ceiling,
@@ -571,7 +610,7 @@ multi-dimensional quality (Stage 2).
 
 \subsection{The systematic failure of reference-based metrics}
 
-A single reference-based metric cannot measure ``exceeds-gold''.
+A single reference-based metric cannot measure ``exceeds-gold''. RAGAS
 \cite{ragas}'s \texttt{answer\_correctness} and \texttt{faithfulness}
 essentially align the answer with the reference sentence by sentence, so
 the more the answer exceeds the reference, the lower the score. This
@@ -580,11 +619,12 @@ paper observes the failure in concrete form.
 \texttt{faithfulness} scores 0.3 to 0.66 on correct answers.
 \texttt{answer\_similarity} is anti-correlated with quality: it is only
 0.82 when R is 31, while a mediocre answer that restates gold verbatim
-scores near 1.0. The failure itself is not new; \cite{nmiss,dece}
-already mitigate it. This paper's contribution is to turn ``measuring
-exceedance'' from a patch into a structure. Stage 1 correctness and
-Stage 2 quality are separated, and quality exceedance is measured with
-mechanical metrics (C, R, traceability) rather than LLM scoring.
+scores near 1.0. The failure itself is not new; NMISS \cite{nmiss} and
+DeCE \cite{dece} already mitigate it. This paper's contribution is to
+turn ``measuring exceedance'' from a patch into a structure. Stage 1
+correctness and Stage 2 quality are separated, and quality exceedance is
+measured with mechanical metrics (C, R, traceability) rather than LLM
+scoring.
 
 \subsection{The two-stage framework}
 
@@ -609,8 +649,8 @@ questions ask for an enumeration. The four classes need different
 correctness criteria: binary checks whether the conclusion agrees,
 numeric checks whether the asked number is exact, semantic checks
 whether the core judgment direction agrees, and list checks whether the
-list agrees, reusing C plus ss. Stage 1 routes each question to the
-matching judge.
+list agrees, reusing the C and ss metrics. Stage 1 routes each question
+to the matching judge.
 
 The two stages must be separated. An early attempt merged correctness
 and richness into one Bonus index, and it exploded in the scale pitfall.
@@ -624,11 +664,11 @@ exceedance only means anything on questions already judged correct.
 \subsection{Four quantifiable dimensions and a risk metric}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1200}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2600}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.3400}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1800}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Dimension
@@ -648,12 +688,11 @@ Exceedance criterion
 Soundness & detailed accuracy, no fabrication &
 \texttt{synthesis\_soundness} (ss) & judge & exceedance rate
 \textgreater90\% \\
-Coverage & proportion of gold core conclusions covered &
-\texttt{C\ =\ covered\ gold\ statements\ /\ \textbackslash{}\textbar{}S\_g\textbackslash{}\textbar{}}
-& mechanical & $\geq$0.9 \\
-Richness & richer, more details &
-\texttt{R\ =\ \textbackslash{}\textbar{}deduplicated\ S\_a\textbackslash{}\textbar{}\ /\ \textbackslash{}\textbar{}S\_g\textbackslash{}\textbar{}}
-& mechanical & \textgreater1 \\
+Coverage & proportion of gold core conclusions covered & C = covered
+gold statements / \(\lvert S_g \rvert\) & mechanical & $\geq$0.9 \\
+Richness & richer, more details & R =
+\(\lvert \text{deduplicated } S_a \rvert\) / \(\lvert S_g \rvert\) &
+mechanical & \textgreater1 \\
 Traceability & no gold regulation document number missed &
 document-number recall (0/1) & mechanical & =1 \\
 \end{longtable}
@@ -686,13 +725,15 @@ meaningless. A judge will hallucinate document numbers that do not exist
 in gold, whereas mechanical matching is exact and hallucination-free.
 This ``mechanical beats judge'' choice has 2026 literature backing it.
 LLM judges have citation-attribution recall as low as 16--41\%
-\cite{citeguard,vericite}. They can be flipped by authoritative phrasing
-and fabricated citations (\cite{persuading-the-judge}). Multi-LLM
-consensus converges on the same fabrication
-(\cite{convergent-hallucination}). Legal citation hallucination even has
-a claim-level benchmark (\cite{when-citations-mislead}). Document
-numbers are mechanically verifiable deterministic attributes, so they
-should never be delegated to an LLM judge.
+(CiteGuard \cite{citeguard}, VERICITE \cite{vericite}). They can be
+flipped by authoritative phrasing and fabricated citations
+(\emph{Persuading the Judge} \cite{persuading-the-judge}). Multi-LLM
+consensus converges on the same fabrication (\emph{Convergent
+Hallucination} \cite{convergent-hallucination}). Legal citation
+hallucination even has a claim-level benchmark (\emph{When Citations
+Mislead} \cite{when-citations-mislead}). Document numbers are
+mechanically verifiable deterministic attributes, so they should never
+be delegated to an LLM judge.
 
 \textbf{Why traceability only tests recall.} The precision of the
 answer's own citations --- whether each citation truly exists and truly
@@ -754,7 +795,8 @@ paper. The rich envelope is what underpins the high-quality
 traceability is that the rich envelope hands the clause's complete
 context to the synthesis stage. The paper does not expand on the
 retrieval scheme because it is not the focus; the scheme is introduced
-in a full chapter of the author's book \emph{GraphRAG in Practice}.
+in a full chapter of the author's book \emph{GraphRAG in Practice}
+\cite{graphrag-in-practice}.
 
 \textbf{A single question ``exceeds-expert''} when it is correct, at
 least 3 of the 4 dimensions exceed, and ss is 1. ss is a necessary
@@ -781,10 +823,10 @@ that low C falls into four nameable, attributable classes of expression
 and structure difference:
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1400}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.4600}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Pattern
@@ -833,10 +875,10 @@ metrics, reports them across tiers, and does not fold them into the
 exceeds-expert criterion:
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.0500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2200}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.4300}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3000}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 \#
@@ -969,9 +1011,9 @@ corresponds to one of the paper's two mechanisms.
 \subsection{Results: 95\% and 96\%, a 1-point non-significant gap, SOTA-level}
 
 \begin{quote}
-Full 100-question run, freshly sampled round3: light 95/100 = 0.95,
-heavy 96/100 = 0.96, a 1-point gap, non-significant within Wilson CI.
-The 20-question pilot: light 0.95, heavy 1.00.
+Full 100-question run, round3: light 95/100 = 0.95, heavy 96/100 = 0.96,
+a 1-point gap, non-significant within Wilson CI. The 20-question pilot:
+light 0.95, heavy 1.00.
 \end{quote}
 
 The two tiers reach 95\% and 96\% accuracy on difficult tax-domain hot
@@ -1114,21 +1156,24 @@ This section is the empirical main line. It answers why 95\%--96\% did
 not come for free: notes.md deterministic governance iterated it out
 over pilot, round1, and round2, and it was not tuned out of a monolith.
 All three rounds follow one closed loop: violation, externalization,
-re-run.
+re-run. The three 100-question rounds reuse the same question set, so
+the accuracy gain from round1 to round3 reflects governance alone, not a
+change of questions.
 
-\textbf{Pilot (20 questions) governed ``whether to search''.} The
-conclusion layer, 11 binary and numeric questions, initially reached
+\textbf{Pilot (20 questions) governed ``whether to search the web''.}
+The conclusion layer, 11 binary and numeric questions, initially reached
 only 90.9\% (10/11) with run-to-run non-determinism. The root cause was
-that ``whether to search'' relied on the LLM's implicit judgment, and on
-succession questions it flipped back and forth, flipping the conclusion
-between ``can'' and ``cannot''. The governance action changed the
-web-search trigger from self-assessment to objective compulsion (\S\ V.3):
-succession, exception, and repeal questions always search the official
-interpretation first, and the criterion is whether the in-graph text can
-answer the question directly, not whether the model can. The
-conclusion-layer non-determinism was backstopped, and both tiers
-stabilized at 11/11. That was the first effect of governance. Overall
-accuracy later converged to 95\%+ on the 100 questions, in round3.
+that ``whether to search the web'' relied on the LLM's implicit
+judgment, and on succession questions it flipped back and forth,
+flipping the conclusion between ``can'' and ``cannot''. The governance
+action changed the web-search trigger from self-assessment to objective
+compulsion (\S\ V.3): succession, exception, and repeal questions always
+search the official interpretation first, and the criterion is whether
+the in-graph text can answer the question directly, not whether the
+model can. The conclusion-layer non-determinism was backstopped, and
+both tiers stabilized at 11/11. That was the first effect of governance.
+Overall accuracy later converged to 95\%+ on the 100 questions, in
+round3.
 
 \textbf{Round1 (100 questions, first round) governed spatio-temporal and
 regional errors.} Accuracy was 93 light and 92 heavy, with 10 errors in
@@ -1170,18 +1215,17 @@ quality for Agentic GraphRAG stably exceeding experts.
 
 \subsection{Root causes after governance: the remaining errors are non-governable}
 
-Full round3, freshly sampled, with zero per-question tuning: light
-95/100, heavy 96/100 (binary 47/48 against 48/48, numeric 8/8, semantic
-36/39 against 37/39, list 4/5 against 3/5), a 1-point gap,
-non-significant at n=100.
+Full round3, with zero per-question tuning: light 95/100, heavy 96/100
+(binary 47/48 against 48/48, numeric 8/8, semantic 36/39 against 37/39,
+list 4/5 against 3/5), a 1-point gap, non-significant at n=100.
 
 Root-cause analysis turns 7 errors into 4 attributable classes:
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2200}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.0800}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.0800}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.6200}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Class
@@ -1197,8 +1241,8 @@ Root cause
 \bottomrule\noalign{}
 \endlastfoot
 gold outdated / interpretation dispute & q1837 & heavy & gold cites 2020
-No.9 ``by analogy $\div$(1+2\%)'', mainstream $\div$(1+3\%), both tiers answer
-$\div$3\% \\
+No.9 ``by analogy $\div(1+2\%)$'', mainstream $\div(1+3\%)$, both tiers answer
+$\div 3\%$ \\
 & q746 & both & gold is 2022 VAT credit refund (small and micro
 enterprises + 6 industries), the question ``newly issued'' makes both
 tiers answer 2025 No.7 current \\
@@ -1299,8 +1343,8 @@ may tie on statistical scores, but ``can it be delivered, audited, and
 held accountable'' are entirely different things. The heavy tier's
 independent verification is the structural guarantee that upgrades
 ``correct'' to ``deliverably correct''. It is now standing and latent,
-but when governance's rules age or develop gaps, it is the last line of
-defense.
+but when governance's rules age or develop coverage gaps, it is the last
+line of defense.
 
 \textbf{Why pass@3 runs only on the error set.} The paper does not run
 three rounds over all 100 questions. The convergence process of
@@ -1342,13 +1386,14 @@ and a halved violation rate, are still the meaning of its existence.
 \begin{quote}
 \textbf{Honest boundary on judge variance.} In the 4/13 catch rate,
 q1222's heavy-tier round 2 is a marginal vote: the sc3
-(semantic-correctness) judge split 5:2 to judge it wrong on the same
-answer, at temperature 0, still disagreeing. The trust-axis metrics
-therefore carry judge variance, and the paper presents this faithfully.
-The catch signal is the clean catches of q195 twice and q1222's r1 and
-r3 rounds; q1222 r2 is marginal. This is also a living example of \S\ 4.3's
-``mechanical beats judge'': mechanically verifiable document numbers and
-conclusions should never be delegated to an LLM judge.
+(semantic-correctness) judge split 5:2 (7 votes) to judge it wrong on
+the same answer, at temperature 0, still disagreeing. The trust-axis
+metrics therefore carry judge variance, and the paper presents this
+faithfully. The catch signal is the clean catches of q195 twice and
+q1222's r1 and r3 rounds; q1222 r2 is marginal. This is also a living
+example of \S\ 4.3's ``mechanical beats judge'': mechanically verifiable
+document numbers and conclusions should never be delegated to an LLM
+judge.
 \end{quote}
 
 
@@ -1383,12 +1428,13 @@ conclusions should never be delegated to an LLM judge.
 \item
   \textbf{Governance is the main driver, but it has a ceiling.} notes.md
   fixes the error of experience relying on implicit judgment, but it
-  cannot fix the error of synthesis reasoning; q13 and q1837 sit at the
-  model-capability boundary. Governance pushes quality to 95\%--96\%,
-  and the remaining error rate is the ceiling of the model's synthesis
-  reasoning, not something more notes.md tuning can solve. This is the
-  boundary between hyperparameter tuning and switching models or adding
-  mechanisms.
+  cannot fix the error of synthesis reasoning; the light tier's
+  synthesis-reasoning errors q217 and q45 sit at the model-capability
+  boundary. Governance pushes quality to 95\%--96\%, and the remaining
+  error rate is the ceiling of gold-side problems and the model's
+  synthesis reasoning, not something more notes.md tuning can solve.
+  This is the boundary between hyperparameter tuning and switching
+  models or adding mechanisms.
 \item
   \textbf{Shared blind spot and sample size.} Different systems of the
   same model can form effective checks and balances, as the pre-fix q55
@@ -1456,15 +1502,16 @@ precise computation, precise retrieval, and independent verification.
 
 \subsection{The white space}
 
-Each individual link is being worked on by someone.
-\cite{jetbrains-kernel,snowflake-cortex} have stateful kernels for
-computation. \cite{kag,lightrag} optimize the GraphRAG monolith for
-retrieval. \cite{macv,veritas} build dedicated verification agents. But
-no one yet connects precise computation and precise retrieval in the
-same context, and lets the computation engine verify the retrieval
-engine in reverse. This paper's increment is not ``a more accurate
-monolith''; it is closed-loop integration, governance as the main
-driver, and verification as the trust guarantee.
+Each individual link is being worked on by someone. JetBrains
+\cite{jetbrains-kernel} and Snowflake \cite{snowflake-cortex} have
+stateful kernels for computation. KAG \cite{kag} and LightRAG
+\cite{lightrag} optimize the GraphRAG monolith for retrieval. MACV
+\cite{macv} and VERITAS \cite{veritas} build dedicated verification
+agents. But no one yet connects precise computation and precise
+retrieval in the same context, and lets the computation engine verify
+the retrieval engine in reverse. This paper's increment is not ``a more
+accurate monolith''; it is closed-loop integration, governance as the
+main driver, and verification as the trust guarantee.
 
 \textbf{An honest boundary.} This section is a positioning narrative,
 not this paper's experimental evidence. The computation loop is
@@ -1515,10 +1562,11 @@ non-overlapping blind spots. The first decides the quality ceiling; the
 second decides whether that ceiling can be responsibly delivered. When
 both are in place, ``correct'' becomes ``accountably correct''.}
 
-This paper complements the published \cite{multi-engine-joint-state}.
-The two share the same M+S operating mechanism, connect precise
-computation and precise retrieval in the super-context, and clear the
-twin bottlenecks of AI deployment in high-precision domains.
+This paper complements the published \emph{Multi-engine Joint State Data
+Analysis} \cite{multi-engine-joint-state}. The two share the same M+S
+operating mechanism, connect precise computation and precise retrieval
+in the super-context, and clear the twin bottlenecks of AI deployment in
+high-precision domains.
 
 
 

@@ -46,9 +46,9 @@
 
 大语言模型的非确定性是金融、法律、医疗、教育等高精度领域落地的根本障碍，任何采样参数都无法在单体内部消除它——这些领域要的不是「大概率对」，而是可交付、可审计、可负责的确定性。
 
-本文在税收法规知识图谱上，用两阶段测评框架量化「稳定超专家」：轻档（单 Agent）与重档（生成/验证分离）在税域疑难问答上正确率分别达到 95% 与 96%（SOTA 级）。关键在准从何来、准之外差什么：**① 确定性治理是质量主驱动**——把领域检索经验外部化为 notes.md 客观规则，是「语义编程」的「超参数调优」实证，把 Pilot 结论层准确率从 90.9%（带轮间非确定）稳定收敛到 100%；**② 独立验证是确定性的兜底措施和信任保证，而非「更准」**——baseline 推高后重档不再显著改变准确率，却交付「经过独立核验的答案」，是高精度领域信心与信任的来源。
+本文在税收法规知识图谱上构建轻档（单 Agent）与重档（生成/验证分离）两档架构，并用两阶段测评框架量化「稳定超专家」：两档在税域疑难问答上正确率分别达到 95% 与 96%（SOTA 级）。关键在准从何来、准之外差什么：**① 确定性治理是质量主驱动**——把领域检索经验外部化为 notes.md 客观规则，是「语义编程」的「超参数调优」实证，把 Pilot 结论层准确率从 90.9%（带轮间非确定）稳定收敛到 100%；**② 独立验证是确定性的兜底措施和信任保证，而非「更准」**——baseline 推高后重档不再显著改变准确率，却交付「经过独立核验的答案」，是高精度领域信心与信任的来源。
 
-本文与已发表的《Multi-engine Joint State Data Analysis》互补：前者精确计算结构化数据，本文精确检索运用业务知识，并让确定性计算引擎反向验证概率性检索引擎（Cypher 重算核验 GraphRAG 的检索与答案，自动验证）；两者共享同一套 M+S 运作机制，在 DataAI Portal 的超级上下文中贯通，打通了 AI 在高精度领域落地应用的「任督二脉」。
+本文与已发表的《Multi-engine Joint State Data Analysis》(arXiv:2611.00807)互补：前者精确计算结构化数据，本文精确检索运用业务知识，并让确定性计算引擎反向验证概率性检索引擎（Cypher 重算核验 GraphRAG 的检索与答案，自动验证）；两者共享同一套 M+S 运作机制，在 DataAI Portal 的超级上下文中贯通，打通了 AI 在高精度领域落地应用的「任督二脉」。
 
 ---
 
@@ -120,7 +120,7 @@ Harness Agent（OpenClaw、DSH 一类的外层 Agent 运行时）的出现，把
 | 多 Agent 验证（制衡） | MACV、VERITAS、MARCO、Agentic Graph-RAG、CLAIR-Fin | 专门验证 Agent + 预设流程 + 事实级核验 | 最接近，但验证者/对象/独立性不同（§2.2） |
 | 验证的确定性（理论） | Deterministic by Default、Verification as Architectural Layer、Grounded Scaling | 确定性代码做验证、模型只 propose | 重合最多（§2.2-①、§2.2-④） |
 | LLM 答案评测 | RAGAS、DeCE、NMISS、LLM-as-judge | reference-based 指标量「与参照对齐」 | 本文指出其对「超出参照」答案系统性失灵，给出两阶段+机械维度方案（§4） |
-| 超专家基线评估 | EASL、CLEVER、HealthBench、LegalBench | LLM 超人类专家基线的评估（MCQ 正确率 / 专家盲评 / rubric） | 都是「与专家对齐」的评估，未量化「超 gold」的多维质量、无时空护栏风险维 |
+| 超专家基线评估 | EASL、CLEVER、HealthBench、LegalBench | LLM 超人类专家基线的评估（MCQ 正确率 / 专家盲评 / rubric 评分细则） | 都是「与专家对齐」的评估，未量化「超 gold」的多维质量、无时空护栏风险维 |
 
 ### 2.2 与最接近工作的四处区分
 
@@ -292,7 +292,7 @@ GraphRAG 与 Harness 的集成，按检索策略封装的完成度，可分**轻
 
 ### 5.3 结果：两档 95% / 96%（差 1 点不显著，SOTA 级）
 
-> 100 题全量（全新抽样 round3）：轻 95/100 = 0.95、重 96/100 = 0.96，差 1 点（Wilson CI 内不显著）。20 题 pilot：轻 0.95 / 重 1.00。
+> 100 题全量（round3）：轻 95/100 = 0.95、重 96/100 = 0.96，差 1 点（Wilson CI 内不显著）。20 题 pilot：轻 0.95 / 重 1.00。
 
 两档在税域疑难热点问答上**正确率分别达到 95% 与 96%**——轻档（单 Agent 自证）与重档（生成/验证分离）在 Stage 1 正确性门槛上无显著差异。这是**「稳定超专家」的强 claim**：与官方 gold 对照，两档都在绝大多数题上答对，且答对的题在「准/全/细/溯源」四个维度上普遍超越 gold（§4.3）。
 
@@ -326,7 +326,7 @@ GraphRAG 与 Harness 的集成，按检索策略封装的完成度，可分**轻
 
 ### 5.4 确定性治理的过程与结果（pilot → round1 → round2）
 
-本节是本文实证主线。它回答「95%–96% 不是白来的」——它是 notes.md 确定性治理**在 pilot、round1、round2 三轮里迭代出来的**，不是单体调优出来的。三轮都是同一个闭环「**踩坑 → 外部化 → 复跑**」：
+本节是本文实证主线。它回答「95%–96% 不是白来的」——它是 notes.md 确定性治理**在 pilot、round1、round2 三轮里迭代出来的**，不是单体调优出来的。三轮都是同一个闭环「**踩坑 → 外部化 → 复跑**」，且三轮 100 题复用同一题集——round1→round3 的正确率提升来自治理、而非换题：
 
 **Pilot（20 题）——治「该不该搜」**。结论层（binary 9 + numeric 2 = 11 题）初始只有 **90.9%（10/11）**，且带轮间非确定：根因是「该不该检索」靠 LLM 隐式判断，沿革类题上「该不该搜」来回跳，结论在「可以/不可以」间翻转。治理动作是把网络检索触发条件从「自评」改成「**客观强制**」（§五.3：沿革/例外/废止类一律先搜官方口径，判据是「题面问的图内条文能不能直接给答案」而非「你自己能不能答」）。→ 结论层轮间非确定被兜住，两档稳定 11/11（治理的第一处效果；整体正确率随后在 100 题收敛到 95%+，见 round3）。
 
@@ -340,7 +340,7 @@ GraphRAG 与 Harness 的集成，按检索策略封装的完成度，可分**轻
 
 ### 5.5 治理后的根因：剩下的错不可治理
 
-**round3 全量（全新抽样、零按题调优）**：轻 95/100、重 96/100（binary 47/48 vs 48/48、numeric 8/8、semantic 36/39 vs 37/39、list 4/5 vs 3/5），差 1 点、n=100 下不显著。
+**round3 全量（零按题调优）**：轻 95/100、重 96/100（binary 47/48 vs 48/48、numeric 8/8、semantic 36/39 vs 37/39、list 4/5 vs 3/5），差 1 点、n=100 下不显著。
 
 **根因分析（7 错 → 4 类，可归因）**：
 
@@ -388,7 +388,7 @@ GraphRAG 与 Harness 的集成，按检索策略封装的完成度，可分**轻
 1. **护栏的护栏（无限回归）**：Harness 也是 LLM，也会错。解法不是「追求零错」，而是「追求逮错率」；本文交付的是「被验证过的答案」，不是「正确的答案」——两者必须分开表述。
 2. **「超 gold 更对，却不必然更像 gold」**：超 gold 的形态是「更丰富 + 更严谨 + 更可溯源」，不是「更像 gold」。这必须诚实写明，否则「超专家率」会被误读成「完胜专家」。
 3. **独立验证的边际价值是「信任」不是「准确率」**：本稿最要紧的诚实边界。95%/96%（差 1 点不显著）意味着「重档更准」在统计上不成立；重档的价值是「可审计、可交付、可负责」的架构保证，这是**质的差别**而非**量的差别**，不应用准确率差去衡量。谁若用「重档没提高准确率」来否定重档，就是没抓住本文论点——高精度领域交付的不仅是答案，更是「答案经过独立核验」的信心。
-4. **治理是主驱动、但有上限**：notes.md 治「经验靠隐式判断」的错，治不了「综合推理」的错（q13/q1837 属模型能力边界）。治理把质量推到 95%–96%，剩余的错误率是模型的综合推理天花板，不是再调 notes.md 能解决的——这是「超参数调优」与「换模型/加机制」的边界。
+4. **治理是主驱动、但有上限**：notes.md 治「经验靠隐式判断」的错，治不了「综合推理」的错（轻档剩余错误中的综合推理错 q217/q45 属模型能力边界）。治理把质量推到 95%–96%，剩余的错误率是 gold 侧问题与模型综合推理的天花板，不是再调 notes.md 能解决的——这是「超参数调优」与「换模型/加机制」的边界。
 5. **共同盲区与样本**：「同模型不同系统」可构成有效制衡（q55 修复前兜底），但样本小，需换模型、扩样本检验。
 6. **成本量化**：轻档迭代少、更快、更省；重档的额外成本买的是「可被独立验证的答案对象」与「更高的可负责性」。两档质量打平意味着**性价比上轻档有优势**，重档的价值在「确定性/信任架构」而非「更准」——须如实呈现，不硬凹重档质量优势。
 
@@ -441,40 +441,42 @@ GraphRAG 与 Harness 的集成，按检索策略封装的完成度，可分**轻
 
 ### 学术论文
 
-1. KAG: Boosting LLMs in Professional Domains via Knowledge Augmented Generation. WWW 2025 Companion. arXiv:2409.13731.
-2. LightRAG: Simple and Fast Retrieval-Augmented Generation. EMNLP 2025. arXiv:2410.05779.
-3. MACV: A Specialized Multi-Agent and Consensus Framework for Reliable LLM Outputs. IEEE.
-4. VERITAS: A Multi-Agent Verification-Based Framework for Reliable Intelligent Tutoring Systems. ACM. DOI:10.1145/3748522.3779997.
-5. Multi agent retrieval validation and knowledge reasoning for enhanced retrieval augmented generation (MARCO). Scientific Reports 2026. DOI:10.1038/s41598-026-69002-7.
-6. Agentic Graph-RAG: A Multi-Agent Framework for Robust, Decomposed Multi-Hop Reasoning. ICCC 2025 (IEEE).
-7. CLAIR-Fin: An Adversarial Multi-Agent Framework for Claim-Level Verification and Adaptive Debate in Cross-Modal Financial QA. FinNLP@EMNLP 2026. arXiv:2608.13706.
-8. Deterministic by Default: Design Principles for Language Models inside Verification Harnesses. Zenodo 21892964.
-9. Deterministic by Default: A Decision Cascade that Bounds the LLM Judge for High-Velocity Deployment of AI-Generated Code. Zenodo 20842679.
-10. Verification as an Architectural Layer for LLM Agents: A V-Model Design, and a Pilot Study of Its Deterministic Core. arXiv:2609.31937.
-11. Grounded Scaling: Why Agentic AI Needs Deterministic Environments. arXiv:2606.22495.
-12. RAGAS: Automated Evaluation of Retrieval Augmented Generation. EACL 2024. arXiv:2309.15217.
-13. Beyond Pointwise Scores: Decomposed Criteria-Based Evaluation of LLM Responses (DeCE). EMNLP 2025 Industry. arXiv:2509.16093.
-14. Clinical Large Language Model Evaluation by Expert Review (CLEVER): Framework Development and Validation. JMIR AI 2025.
-15. Addressing Hallucinations with RAG and NMISS in Italian Healthcare LLM Chatbots. Data & Knowledge Engineering. arXiv:2412.04235.
-16. Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. NeurIPS 2023.
-17. Where Does Agent Reliability Come From? A Cross-Benchmark Decomposition of Verification Loops, Specialist Models, and Scaffolding in a Production Enterprise Agent. arXiv:2607.17044.
-18. CiteGuard: Faithful Citation Attribution for LLMs via Retrieval-Augmented Validation. ACL 2026. arXiv:2510.17853.
-19. VERICITE: Evaluating Sentence-Level Citation Faithfulness in Retrieval-Augmented Medical Question Answering. BioNLP@ACL 2026.
-20. Persuading the Judge: Adversarial Robustness and RAG Mitigation in LLM-Based Legal Citation Verification. NLLP 2026.
-21. Convergent Hallucination in Multi-LLM Consensus: A Two-Layer Guard with Empirical Evidence in UK/EU Regulated Domains. Zenodo 21314595.
-22. Guideline-enhanced large language models outperform physician-test takers on EASL Campus quizzes multiple choice questions. JHEP Reports 2025.
-23. HealthBench: Evaluating Large Language Models Towards Improved Human Health. arXiv:2505.08775.
-24. LegalBench: A Collaboratively Built Benchmark for Measuring Legal Reasoning in Large Language Models. NeurIPS 2023 Datasets. arXiv:2308.11462.
-25. When Citations Mislead? A Claim-Level Benchmark for Legal Hallucination Detection. arXiv:2610.10971.
+1. From Local to Global: A Graph RAG Approach to Query-Focused Summarization. arXiv:2404.16130.
+2. KAG: Boosting LLMs in Professional Domains via Knowledge Augmented Generation. WWW 2025 Companion. arXiv:2409.13731.
+3. LightRAG: Simple and Fast Retrieval-Augmented Generation. EMNLP 2025. arXiv:2410.05779.
+4. MACV: A Specialized Multi-Agent and Consensus Framework for Reliable LLM Outputs. IEEE.
+5. VERITAS: A Multi-Agent Verification-Based Framework for Reliable Intelligent Tutoring Systems. ACM. DOI:10.1145/3748522.3779997.
+6. Multi agent retrieval validation and knowledge reasoning for enhanced retrieval augmented generation (MARCO). Scientific Reports 2026. DOI:10.1038/s41598-026-69002-7.
+7. Agentic Graph-RAG: A Multi-Agent Framework for Robust, Decomposed Multi-Hop Reasoning. ICCC 2025 (IEEE).
+8. CLAIR-Fin: An Adversarial Multi-Agent Framework for Claim-Level Verification and Adaptive Debate in Cross-Modal Financial QA. FinNLP@EMNLP 2026. arXiv:2608.13706.
+9. Deterministic by Default: Design Principles for Language Models inside Verification Harnesses. Zenodo 21892964.
+10. Deterministic by Default: A Decision Cascade that Bounds the LLM Judge for High-Velocity Deployment of AI-Generated Code. Zenodo 20842679.
+11. Verification as an Architectural Layer for LLM Agents: A V-Model Design, and a Pilot Study of Its Deterministic Core. arXiv:2609.31937.
+12. Grounded Scaling: Why Agentic AI Needs Deterministic Environments. arXiv:2606.22495.
+13. RAGAS: Automated Evaluation of Retrieval Augmented Generation. EACL 2024. arXiv:2309.15217.
+14. Beyond Pointwise Scores: Decomposed Criteria-Based Evaluation of LLM Responses (DeCE). EMNLP 2025 Industry. arXiv:2509.16093.
+15. Clinical Large Language Model Evaluation by Expert Review (CLEVER): Framework Development and Validation. JMIR AI 2025.
+16. Addressing Hallucinations with RAG and NMISS in Italian Healthcare LLM Chatbots. Data & Knowledge Engineering. arXiv:2412.04235.
+17. Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. NeurIPS 2023.
+18. Where Does Agent Reliability Come From? A Cross-Benchmark Decomposition of Verification Loops, Specialist Models, and Scaffolding in a Production Enterprise Agent. arXiv:2607.17044.
+19. CiteGuard: Faithful Citation Attribution for LLMs via Retrieval-Augmented Validation. ACL 2026. arXiv:2510.17853.
+20. VERICITE: Evaluating Sentence-Level Citation Faithfulness in Retrieval-Augmented Medical Question Answering. BioNLP@ACL 2026.
+21. Persuading the Judge: Adversarial Robustness and RAG Mitigation in LLM-Based Legal Citation Verification. NLLP 2026.
+22. Convergent Hallucination in Multi-LLM Consensus: A Two-Layer Guard with Empirical Evidence in UK/EU Regulated Domains. Zenodo 21314595.
+23. Guideline-enhanced large language models outperform physician-test takers on EASL Campus quizzes multiple choice questions. JHEP Reports 2025.
+24. HealthBench: Evaluating Large Language Models Towards Improved Human Health. arXiv:2505.08775.
+25. LegalBench: A Collaboratively Built Benchmark for Measuring Legal Reasoning in Large Language Models. NeurIPS 2023 Datasets. arXiv:2308.11462.
+26. When Citations Mislead? A Claim-Level Benchmark for Legal Hallucination Detection. arXiv:2610.10971.
 
 ### 软件与框架
 
-26. Agentic GraphRAG Kit. GitHub: MarcelLeon/agentic-graphrag-kit.
-27. Memgraph MCP server (mcp-memgraph). Memgraph.
-28. Neo4j + Google ADK (Agent Development Kit) GraphRAG integration.
-29. JetBrains: We Gave AI Agents a Live Jupyter Kernel in PyCharm. JetBrains Blog 2026.
-30. Snowflake Cortex Agents / Cortex Code Agent SDK / Notebooks.
+27. Agentic GraphRAG Kit. GitHub: MarcelLeon/agentic-graphrag-kit.
+28. Memgraph MCP server (mcp-memgraph). Memgraph.
+29. Neo4j + Google ADK (Agent Development Kit) GraphRAG integration.
+30. JetBrains: We Gave AI Agents a Live Jupyter Kernel in PyCharm. JetBrains Blog 2026.
+31. Snowflake Cortex Agents / Cortex Code Agent SDK / Notebooks.
 
 ### 本文前期工作
 
-31. Multi-engine Joint State Data Analysis. arXiv:2611.00807.
+32. GraphRAG in Practice. Southeast University Press, 2025. ISBN 978-7-5766-2283-6.
+33. Multi-engine Joint State Data Analysis. arXiv:2611.00807.

@@ -2,7 +2,7 @@
 
 ## Abstract
 
-The non-determinism of large language models is the fundamental obstacle to deploying them in high-precision domains such as finance, law, medicine, and education, and no sampling parameter can remove it from inside a monolithic model. What these domains need is not a probably correct answer but a deterministic one that is deliverable, auditable, and accountable. On a tax-regulation knowledge graph, this paper uses a two-stage evaluation framework to quantify "stably exceeding experts": a light tier with a single agent and a heavy tier that separates generation from verification reach 95% and 96% accuracy respectively, at SOTA level on difficult tax-domain Q&A. The key is where this accuracy comes from and what remains beyond it. First, deterministic governance is the main driver of quality. Externalizing domain retrieval experience into objective rules in notes.md is an empirical demonstration of hyperparameter tuning in semantic programming, and it stably lifts the Pilot conclusion-layer accuracy from 90.9%, with run-to-run non-determinism, to 100%. Second, independent verification is a backstop for determinism and a trust guarantee, not more accuracy. Once the baseline is raised, the heavy tier no longer significantly changes accuracy, yet it delivers independently verified answers, which is the source of confidence and trust. This paper complements the published Multi-engine Joint State Data Analysis, which precisely computes structured data, whereas this paper precisely retrieves and applies business knowledge. Sharing the same M+S operating mechanism, it lets a deterministic computation engine verify a probabilistic retrieval engine in reverse: Cypher recomputation checks GraphRAG's retrieval and answers, clearing the twin bottlenecks of computation and retrieval for high-precision AI deployment.
+The non-determinism of large language models is the fundamental obstacle to deploying them in high-precision domains such as finance, law, medicine, and education, and no sampling parameter can remove it from inside a monolithic model. What these domains need is not a probably correct answer but a deterministic one that is deliverable, auditable, and accountable. On a tax-regulation knowledge graph, this paper builds a light tier with a single agent and a heavy tier that separates generation from verification, and evaluates both with a two-stage framework to quantify "stably exceeding experts". The two tiers reach 95% and 96% accuracy respectively, at SOTA level on difficult tax-domain Q&A. The key is where this accuracy comes from and what remains beyond it. First, deterministic governance is the main driver of quality. Externalizing domain retrieval experience into objective rules in notes.md is an empirical demonstration of hyperparameter tuning in semantic programming, and it stably lifts the Pilot conclusion-layer accuracy from 90.9%, with run-to-run non-determinism, to 100%. Second, independent verification is a backstop for determinism and a trust guarantee, not more accuracy. Once the baseline is raised, the heavy tier no longer significantly changes accuracy, yet it delivers independently verified answers, which is the source of confidence and trust. This paper complements the published *Multi-engine Joint State Data Analysis* (arXiv:2611.00807), which precisely computes structured data, whereas this paper precisely retrieves and applies business knowledge. Sharing the same M+S operating mechanism, it lets a deterministic computation engine verify a probabilistic retrieval engine in reverse: Cypher recomputation checks GraphRAG's retrieval and answers, clearing the twin bottlenecks of computation and retrieval for high-precision AI deployment.
 
 ---
 
@@ -78,9 +78,9 @@ On the academic side, there are three contributions at three levels: theory, met
 | GraphRAG monolithic optimization | KAG, LightRAG | making GraphRAG itself more accurate/faster | orthogonal: this paper does no monolithic optimization, but "governance + verification" |
 | GraphRAG integrated with a Harness (division of labor) | Agentic GraphRAG Kit, Memgraph MCP, Neo4j ADK | GraphRAG as the retrieval tool, Harness orchestrating | only "division of labor", no "verification" |
 | Multi-agent verification (checks-and-balances) | MACV, VERITAS, MARCO, Agentic Graph-RAG, CLAIR-Fin | dedicated verification agents + preset procedures + fact-level checking | closest, but the verifier / object / independence differ (§2.2) |
-| Verification determinism (theory) | Deterministic by Default, Verification as Architectural Layer, Grounded Scaling | deterministic code does the verification, the model only proposes | most overlap (§2.2-①, §2.2-④) |
+| Verification determinism (theory) | *Deterministic by Default*, *Verification as Architectural Layer*, *Grounded Scaling* | deterministic code does the verification, the model only proposes | most overlap (§2.2-①, §2.2-④) |
 | LLM answer evaluation | RAGAS, DeCE, NMISS, LLM-as-judge | reference-based metrics measuring "alignment with the reference" | this paper shows they systematically fail on "beyond-reference" answers, and offers a two-stage + mechanical-dimension solution (§4) |
-| Exceeds-expert baseline evaluation | EASL, CLEVER, HealthBench, LegalBench | evaluating LLMs against human-expert baselines (MCQ accuracy / expert blind review / rubric) | all are "alignment with experts" evaluations; none quantifies multi-dimensional "beyond-gold" quality, and none has a spatio-temporal guardrail risk dimension |
+| Exceeds-expert baseline evaluation | EASL, CLEVER, HealthBench, LegalBench | evaluating LLMs against human-expert baselines (MCQ accuracy / expert blind review / rubric-based scoring) | all are "alignment with experts" evaluations; none quantifies multi-dimensional "beyond-gold" quality, and none has a spatio-temporal guardrail risk dimension |
 
 ### 2.2 Four distinctions from the closest work
 
@@ -112,7 +112,7 @@ The paper wants to stress the real empirical weight of this difference. The two 
 
 Deterministic governance is the empirical main line of this paper and the answer to "why is it this accurate". The failure mode it targets is not "the answer is wrong", but "domain experience relies on implicit judgment".
 
-> A domain has retrieval experience: which questions need to check regulatory succession, how terms should be anchored, when a local interpretation takes priority, whether a summary may rewrite the original text, and whether relative time words must be anchored first. When this experience stays inside the LLM's internal judgment, it drifts from call to call, and a confident but wrong model can turn it against itself. This kind of error happens before the answer is produced, so independent verification cannot fix it. Verification checks the answer that exists; it cannot check whether the search should have happened, or by what rules.
+> A domain has retrieval experience: which questions need to check regulatory succession, how terms should be anchored, when a local interpretation takes priority, whether a summary may rewrite the original text, and whether relative time words must be anchored first. When this experience stays inside the LLM's internal judgment, it drifts from call to call, and a confident but wrong model can turn it against itself. This kind of error happens before the answer is produced, so independent verification cannot fix it. Verification checks the answer that exists; it cannot check whether a web search should have happened, or by what rules.
 
 Governance externalizes this experience into objective rules written in notes.md. The rules become the deterministic premise for every orchestrator-agent call. The tax-domain notes.md covers the whole retrieval-and-answering process:
 
@@ -149,7 +149,7 @@ The paper gives this mechanism an honest correction based on the evidence. Once 
 
 - **From "more accurate" to "deliverable".** With a 1-point non-significant gap, the heavy tier does not sell an accuracy premium. It sells an independently verified answer. In a high-precision domain, whether an answer can be delivered depends not only on whether it is correct, but on whether it has passed a verification whose blind spots do not overlap. That verification is the structural precondition for an answer that is auditable, deliverable, and accountable.
 - **The backstop truly exists, but the raised baseline suspends it into a standing guarantee.** The pre-fix q55 shows this. Before notes.md gained the relative-time-anchoring rule, the light tier over-extrapolated "2023 Announcement No.1 has been repealed" on the question "can the prepaid tax be refunded when quarterly sales at the prepayment location do not exceed 300,000?", and answered "cannot be refunded", wrongly thinking the 2026 rules replaced refund with offset and carryforward (a VAT treatment). The heavy tier's verification recognized that offset and carryforward is a mechanism and refund is a conclusion, and backstopped the error. Once governance went live, the rule was externalized, the light tier stopped drifting, and the heavy tier's backstop opportunity disappeared. But the case proves the backstop is real; it has simply retreated into a last line of defense for when governance fails.
-- **The architectural guarantee matters only when governance fails.** Governance rules age, develop gaps, and lag behind policy. Independent verification does not depend on whether the rules are remembered correctly. It depends on the structural fact that the two systems' blind spots do not overlap. When governance fails, the heavy tier can still turn a consistently wrong answer back into a verifiable one.
+- **The architectural guarantee matters only when governance fails.** Governance rules age, develop coverage gaps, and lag behind policy. Independent verification does not depend on whether the rules are remembered correctly. It depends on the structural fact that the two systems' blind spots do not overlap. When governance fails, the heavy tier can still turn a consistently wrong answer back into a verifiable one.
 
 In one sentence: deterministic governance decides the quality ceiling, and independent verification decides whether that ceiling can be responsibly delivered. The first value is explicit and quantifiable (§5.4). The second is implicit and qualitative: it does not change the score, but it changes where the confidence in the answer comes from.
 
@@ -172,7 +172,7 @@ A single reference-based metric cannot measure "exceeds-gold". RAGAS's `answer_c
 - **Stage 1, the correctness gate**, judges each question as 0/1, "is the answer correct", routed to a judge chosen by question type (answer_type). It produces accuracy.
 - **Stage 2, multi-dimensional quality exceedance**, compares the answer against gold dimension by dimension, only on questions that Stage 1 judged correct. It produces per-dimension exceedance rates.
 
-Question types are divided by conclusion form into four classes. `binary` questions are yes/no or can/cannot judgments. `numeric` questions ask for specific values such as tax rates, amounts, or thresholds. `semantic` questions ask for a semantic explanation of rule applicability and conditions. `list` questions ask for an enumeration. The four classes need different correctness criteria: binary checks whether the conclusion agrees, numeric checks whether the asked number is exact, semantic checks whether the core judgment direction agrees, and list checks whether the list agrees, reusing C plus ss. Stage 1 routes each question to the matching judge.
+Question types are divided by conclusion form into four classes. `binary` questions are yes/no or can/cannot judgments. `numeric` questions ask for specific values such as tax rates, amounts, or thresholds. `semantic` questions ask for a semantic explanation of rule applicability and conditions. `list` questions ask for an enumeration. The four classes need different correctness criteria: binary checks whether the conclusion agrees, numeric checks whether the asked number is exact, semantic checks whether the core judgment direction agrees, and list checks whether the list agrees, reusing the C and ss metrics. Stage 1 routes each question to the matching judge.
 
 The two stages must be separated. An early attempt merged correctness and richness into one Bonus index, and it exploded in the scale pitfall. |S_g| is often just 2 to 3 brief statements, while |S_a| can reach 38 to 62, so the ratio spikes to 17 to 31 times and becomes incomparable across questions. More fundamentally, "correct or not" and "good or not" are two different scientific questions. Merging them into one number loses interpretability. Quality exceedance only means anything on questions already judged correct.
 
@@ -181,8 +181,8 @@ The two stages must be separated. An early attempt merged correctness and richne
 | Dimension | Meaning | Metric | Type | Exceedance criterion |
 |---|---|---|---|---|
 | Soundness | detailed accuracy, no fabrication | `synthesis_soundness` (ss) | judge | exceedance rate >90% |
-| Coverage | proportion of gold core conclusions covered | `C = covered gold statements / \|S_g\|` | mechanical | ≥0.9 |
-| Richness | richer, more details | `R = \|deduplicated S_a\| / \|S_g\|` | mechanical | >1 |
+| Coverage | proportion of gold core conclusions covered | C = covered gold statements / $\lvert S_g \rvert$ | mechanical | ≥0.9 |
+| Richness | richer, more details | R = $\lvert \text{deduplicated } S_a \rvert$ / $\lvert S_g \rvert$ | mechanical | >1 |
 | Traceability | no gold regulation document number missed | document-number recall (0/1) | mechanical | =1 |
 
 **The meaning and tension of C and R.** C measures the proportion of gold core conclusions the answer covers; it is not the completeness of the answer. R measures how much more the answer says than gold. The two are naturally in tension: the more supplementary detail an answer adds, the more its proportion covering gold's original points may drop. This is the root of why "exceeds-gold" looks richer, more rigorous, and more traceable, but not necessarily broader in coverage.
@@ -255,7 +255,7 @@ The tax-regulation domain is a suitable testbed for the determinism mechanism, b
 
 ### 5.3 Results: 95% and 96%, a 1-point non-significant gap, SOTA-level
 
-> Full 100-question run, freshly sampled round3: light 95/100 = 0.95, heavy 96/100 = 0.96, a 1-point gap, non-significant within Wilson CI. The 20-question pilot: light 0.95, heavy 1.00.
+> Full 100-question run, round3: light 95/100 = 0.95, heavy 96/100 = 0.96, a 1-point gap, non-significant within Wilson CI. The 20-question pilot: light 0.95, heavy 1.00.
 
 The two tiers reach 95% and 96% accuracy on difficult tax-domain hot Q&A. The light tier, a single agent that self-verifies, and the heavy tier, which separates generation from verification, show no significant difference at the Stage 1 correctness gate. This is the strong claim of stably exceeding experts. Against the official gold, both tiers answer the overwhelming majority of questions correctly, and on the correct ones they generally exceed gold on soundness, coverage, richness, and traceability (§4.3).
 
@@ -289,9 +289,9 @@ The paper therefore passes on traceability and coverage for gold-outdated questi
 
 ### 5.4 The process and results of deterministic governance: pilot, round1, round2
 
-This section is the empirical main line. It answers why 95%–96% did not come for free: notes.md deterministic governance iterated it out over pilot, round1, and round2, and it was not tuned out of a monolith. All three rounds follow one closed loop: violation, externalization, re-run.
+This section is the empirical main line. It answers why 95%–96% did not come for free: notes.md deterministic governance iterated it out over pilot, round1, and round2, and it was not tuned out of a monolith. All three rounds follow one closed loop: violation, externalization, re-run. The three 100-question rounds reuse the same question set, so the accuracy gain from round1 to round3 reflects governance alone, not a change of questions.
 
-**Pilot (20 questions) governed "whether to search".** The conclusion layer, 11 binary and numeric questions, initially reached only 90.9% (10/11) with run-to-run non-determinism. The root cause was that "whether to search" relied on the LLM's implicit judgment, and on succession questions it flipped back and forth, flipping the conclusion between "can" and "cannot". The governance action changed the web-search trigger from self-assessment to objective compulsion (§V.3): succession, exception, and repeal questions always search the official interpretation first, and the criterion is whether the in-graph text can answer the question directly, not whether the model can. The conclusion-layer non-determinism was backstopped, and both tiers stabilized at 11/11. That was the first effect of governance. Overall accuracy later converged to 95%+ on the 100 questions, in round3.
+**Pilot (20 questions) governed "whether to search the web".** The conclusion layer, 11 binary and numeric questions, initially reached only 90.9% (10/11) with run-to-run non-determinism. The root cause was that "whether to search the web" relied on the LLM's implicit judgment, and on succession questions it flipped back and forth, flipping the conclusion between "can" and "cannot". The governance action changed the web-search trigger from self-assessment to objective compulsion (§V.3): succession, exception, and repeal questions always search the official interpretation first, and the criterion is whether the in-graph text can answer the question directly, not whether the model can. The conclusion-layer non-determinism was backstopped, and both tiers stabilized at 11/11. That was the first effect of governance. Overall accuracy later converged to 95%+ on the 100 questions, in round3.
 
 **Round1 (100 questions, first round) governed spatio-temporal and regional errors.** Accuracy was 93 light and 92 heavy, with 10 errors in 5 classes: spatio-temporal mismatch (q58, q55, q746), regional confusion (q1769, q1222), reasoning error (q13, q1837), question ambiguity (q195), and gold problems (q995, q1202). The governance action externalized the first two classes into two new rules. Relative time anchoring (§VII.5) anchors the absolute time first when the question uses relative time words and asks about a time-varying rule. Local pooling region anchoring (§VII.4) does not guess when the question names no region. Six questions lacking a spatio-temporal anchor were pinned by curation: q1747, q58, q1784, q50, q1475, and q995.
 
@@ -303,7 +303,7 @@ The methodological landing point is that this is the empirical form of §3.2's "
 
 ### 5.5 Root causes after governance: the remaining errors are non-governable
 
-Full round3, freshly sampled, with zero per-question tuning: light 95/100, heavy 96/100 (binary 47/48 against 48/48, numeric 8/8, semantic 36/39 against 37/39, list 4/5 against 3/5), a 1-point gap, non-significant at n=100.
+Full round3, with zero per-question tuning: light 95/100, heavy 96/100 (binary 47/48 against 48/48, numeric 8/8, semantic 36/39 against 37/39, list 4/5 against 3/5), a 1-point gap, non-significant at n=100.
 
 Root-cause analysis turns 7 errors into 4 attributable classes:
 
@@ -337,13 +337,13 @@ The case shows two things. First, what independent verification catches is over-
 
 **The raised baseline suspends the backstop.** After governance went live, the relative-time-anchoring rule was externalized, and the light tier flipped positive on this question. The heavy tier's backstop opportunity disappeared. The paper writes this honestly: when governance is strong enough to reach 95%–96%, the heavy tier cannot statistically catch many errors, and catching one is like catching a neutrino. That does not mean it is useless; it means its value shifted from catching errors to architectural guarantee.
 
-**Where the trust comes from.** In a high-precision domain, what is delivered is not only the correct answer, but the confidence that the answer has passed a second pair of eyes with non-overlapping blind spots. An always-on spatio-temporal guardrail, triggered by construction in the heavy tier, and a mood-of-the-model guardrail in the light tier, may tie on statistical scores, but "can it be delivered, audited, and held accountable" are entirely different things. The heavy tier's independent verification is the structural guarantee that upgrades "correct" to "deliverably correct". It is now standing and latent, but when governance's rules age or develop gaps, it is the last line of defense.
+**Where the trust comes from.** In a high-precision domain, what is delivered is not only the correct answer, but the confidence that the answer has passed a second pair of eyes with non-overlapping blind spots. An always-on spatio-temporal guardrail, triggered by construction in the heavy tier, and a mood-of-the-model guardrail in the light tier, may tie on statistical scores, but "can it be delivered, audited, and held accountable" are entirely different things. The heavy tier's independent verification is the structural guarantee that upgrades "correct" to "deliverably correct". It is now standing and latent, but when governance's rules age or develop coverage gaps, it is the last line of defense.
 
 **Why pass@3 runs only on the error set.** The paper does not run three rounds over all 100 questions. The convergence process of deterministic governance, from pilot to round1 to round2, already ran multiple rounds, and the overwhelming majority of questions are stable in both tiers, since post-governance accuracy is 95%/96% and the governable errors are eliminated. What truly needs multi-round variance is the correct/wrong boundary: conclusion flips and the catching of missed errors both happen there. So pass@3 runs only on the union of historical errors, 17 questions, and the trust axis measures the system's boundary behavior at the correct/wrong edge. This is consistent with the interval division in §4.5: the exceeds-gold axis measures the above-threshold interval, after answering correctly, which is stable and needs no multi-round; the trust axis measures the threshold interval, whether the answer is correct, which has variance and needs multi-round.
 
 **The quantitative results of the trust axis.** The four determinism metrics of §4.5 were measured with pass@3 on the union of historical errors, 17 questions, after round3. The conclusion-flip rate is 1/17 light and 2/17 heavy, slightly higher in the heavy tier. The error-catch rate is 4/13 = 30.8%, where the heavy tier catches q195 twice and q1222 twice. The spatio-temporal guardrail trigger rate is 20/20 and 20/20, tied at 100%. The outdated-subset violation rate is 2/20 = 10% light and 1/20 = 5% heavy. Two readings support independent verification: the 30.8% catch rate, and the halved outdated-subset violation rate, since the heavy tier's guardrail is stricter. The tied trigger rate confirms the main narrative: deterministic governance forced the light tier's guardrail too, through relative-time anchoring and web-search triggering, removing the difference between the heavy tier's always-on guardrail and the light tier's model-driven one. The heavy tier's slightly higher flip rate, 2/17 against 1/17, is the counterintuitive cost of the guardrail's guardrail: the heavy tier's verification stage is itself an LLM, adding a non-deterministic source. The heavy tier's independent-verification value is therefore backstop, not quality premium. When governance is strong enough it is statistically non-significant, but the two signals, a 30.8% catch rate and a halved violation rate, are still the meaning of its existence.
 
-> **Honest boundary on judge variance.** In the 4/13 catch rate, q1222's heavy-tier round 2 is a marginal vote: the sc3 (semantic-correctness) judge split 5:2 to judge it wrong on the same answer, at temperature 0, still disagreeing. The trust-axis metrics therefore carry judge variance, and the paper presents this faithfully. The catch signal is the clean catches of q195 twice and q1222's r1 and r3 rounds; q1222 r2 is marginal. This is also a living example of §4.3's "mechanical beats judge": mechanically verifiable document numbers and conclusions should never be delegated to an LLM judge.
+> **Honest boundary on judge variance.** In the 4/13 catch rate, q1222's heavy-tier round 2 is a marginal vote: the sc3 (semantic-correctness) judge split 5:2 (7 votes) to judge it wrong on the same answer, at temperature 0, still disagreeing. The trust-axis metrics therefore carry judge variance, and the paper presents this faithfully. The catch signal is the clean catches of q195 twice and q1222's r1 and r3 rounds; q1222 r2 is marginal. This is also a living example of §4.3's "mechanical beats judge": mechanically verifiable document numbers and conclusions should never be delegated to an LLM judge.
 
 ---
 
@@ -352,7 +352,7 @@ The case shows two things. First, what independent verification catches is over-
 1. **The guardrail's guardrail, an infinite regress.** The Harness is also an LLM, and it also errs. The solution is not to pursue zero errors but to pursue an error-catch rate. What this paper delivers is verified answers, not correct answers, and the two must be stated separately.
 2. **"Exceeds-gold is more correct, but not necessarily more like gold."** The form of exceeds-gold is richer, more rigorous, and more traceable, not more like gold. This must be stated honestly, otherwise the exceeds-expert rate will be misread as beating experts outright.
 3. **The marginal value of independent verification is trust, not accuracy.** This is the most important honest boundary of the draft. The 1-point non-significant gap means "the heavy tier is more accurate" does not statistically hold. The heavy tier's value is the architectural guarantee of auditable, deliverable, and accountable, a qualitative difference rather than a quantitative one, and it should not be measured by the accuracy difference. Anyone who uses "the heavy tier did not improve accuracy" to deny the heavy tier has missed the point: high-precision domains deliver not only the answer, but the confidence that the answer has been independently verified.
-4. **Governance is the main driver, but it has a ceiling.** notes.md fixes the error of experience relying on implicit judgment, but it cannot fix the error of synthesis reasoning; q13 and q1837 sit at the model-capability boundary. Governance pushes quality to 95%–96%, and the remaining error rate is the ceiling of the model's synthesis reasoning, not something more notes.md tuning can solve. This is the boundary between hyperparameter tuning and switching models or adding mechanisms.
+4. **Governance is the main driver, but it has a ceiling.** notes.md fixes the error of experience relying on implicit judgment, but it cannot fix the error of synthesis reasoning; the light tier's synthesis-reasoning errors q217 and q45 sit at the model-capability boundary. Governance pushes quality to 95%–96%, and the remaining error rate is the ceiling of gold-side problems and the model's synthesis reasoning, not something more notes.md tuning can solve. This is the boundary between hyperparameter tuning and switching models or adding mechanisms.
 5. **Shared blind spot and sample size.** Different systems of the same model can form effective checks and balances, as the pre-fix q55 backstop shows, but the sample is small. It needs verification by switching models and enlarging the sample.
 6. **Cost quantification.** The light tier iterates less, is faster, and is cheaper. The heavy tier's extra cost buys an independently verifiable answer object and higher accountability. Quality parity means the light tier has the cost-performance advantage, and the heavy tier's value is in the determinism and trust architecture rather than more accuracy. This must be presented faithfully, without forcing a heavy-tier quality advantage.
 
@@ -403,40 +403,42 @@ This paper complements the published *Multi-engine Joint State Data Analysis*. T
 
 ### Academic papers
 
-1. KAG: Boosting LLMs in Professional Domains via Knowledge Augmented Generation. WWW 2025 Companion. arXiv:2409.13731.
-2. LightRAG: Simple and Fast Retrieval-Augmented Generation. EMNLP 2025. arXiv:2410.05779.
-3. MACV: A Specialized Multi-Agent and Consensus Framework for Reliable LLM Outputs. IEEE.
-4. VERITAS: A Multi-Agent Verification-Based Framework for Reliable Intelligent Tutoring Systems. ACM. DOI:10.1145/3748522.3779997.
-5. Multi agent retrieval validation and knowledge reasoning for enhanced retrieval augmented generation (MARCO). Scientific Reports 2026. DOI:10.1038/s41598-026-69002-7.
-6. Agentic Graph-RAG: A Multi-Agent Framework for Robust, Decomposed Multi-Hop Reasoning. ICCC 2025 (IEEE).
-7. CLAIR-Fin: An Adversarial Multi-Agent Framework for Claim-Level Verification and Adaptive Debate in Cross-Modal Financial QA. FinNLP@EMNLP 2026. arXiv:2608.13706.
-8. Deterministic by Default: Design Principles for Language Models inside Verification Harnesses. Zenodo 21892964.
-9. Deterministic by Default: A Decision Cascade that Bounds the LLM Judge for High-Velocity Deployment of AI-Generated Code. Zenodo 20842679.
-10. Verification as an Architectural Layer for LLM Agents: A V-Model Design, and a Pilot Study of Its Deterministic Core. arXiv:2609.31937.
-11. Grounded Scaling: Why Agentic AI Needs Deterministic Environments. arXiv:2606.22495.
-12. RAGAS: Automated Evaluation of Retrieval Augmented Generation. EACL 2024. arXiv:2309.15217.
-13. Beyond Pointwise Scores: Decomposed Criteria-Based Evaluation of LLM Responses (DeCE). EMNLP 2025 Industry. arXiv:2509.16093.
-14. Clinical Large Language Model Evaluation by Expert Review (CLEVER): Framework Development and Validation. JMIR AI 2025.
-15. Addressing Hallucinations with RAG and NMISS in Italian Healthcare LLM Chatbots. Data & Knowledge Engineering. arXiv:2412.04235.
-16. Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. NeurIPS 2023.
-17. Where Does Agent Reliability Come From? A Cross-Benchmark Decomposition of Verification Loops, Specialist Models, and Scaffolding in a Production Enterprise Agent. arXiv:2607.17044.
-18. CiteGuard: Faithful Citation Attribution for LLMs via Retrieval-Augmented Validation. ACL 2026. arXiv:2510.17853.
-19. VERICITE: Evaluating Sentence-Level Citation Faithfulness in Retrieval-Augmented Medical Question Answering. BioNLP@ACL 2026.
-20. Persuading the Judge: Adversarial Robustness and RAG Mitigation in LLM-Based Legal Citation Verification. NLLP 2026.
-21. Convergent Hallucination in Multi-LLM Consensus: A Two-Layer Guard with Empirical Evidence in UK/EU Regulated Domains. Zenodo 21314595.
-22. Guideline-enhanced large language models outperform physician-test takers on EASL Campus quizzes multiple choice questions. JHEP Reports 2025.
-23. HealthBench: Evaluating Large Language Models Towards Improved Human Health. arXiv:2505.08775.
-24. LegalBench: A Collaboratively Built Benchmark for Measuring Legal Reasoning in Large Language Models. NeurIPS 2023 Datasets. arXiv:2308.11462.
-25. When Citations Mislead? A Claim-Level Benchmark for Legal Hallucination Detection. arXiv:2610.10971.
+1. From Local to Global: A Graph RAG Approach to Query-Focused Summarization. arXiv:2404.16130.
+2. KAG: Boosting LLMs in Professional Domains via Knowledge Augmented Generation. WWW 2025 Companion. arXiv:2409.13731.
+3. LightRAG: Simple and Fast Retrieval-Augmented Generation. EMNLP 2025. arXiv:2410.05779.
+4. MACV: A Specialized Multi-Agent and Consensus Framework for Reliable LLM Outputs. IEEE.
+5. VERITAS: A Multi-Agent Verification-Based Framework for Reliable Intelligent Tutoring Systems. ACM. DOI:10.1145/3748522.3779997.
+6. Multi agent retrieval validation and knowledge reasoning for enhanced retrieval augmented generation (MARCO). Scientific Reports 2026. DOI:10.1038/s41598-026-69002-7.
+7. Agentic Graph-RAG: A Multi-Agent Framework for Robust, Decomposed Multi-Hop Reasoning. ICCC 2025 (IEEE).
+8. CLAIR-Fin: An Adversarial Multi-Agent Framework for Claim-Level Verification and Adaptive Debate in Cross-Modal Financial QA. FinNLP@EMNLP 2026. arXiv:2608.13706.
+9. Deterministic by Default: Design Principles for Language Models inside Verification Harnesses. Zenodo 21892964.
+10. Deterministic by Default: A Decision Cascade that Bounds the LLM Judge for High-Velocity Deployment of AI-Generated Code. Zenodo 20842679.
+11. Verification as an Architectural Layer for LLM Agents: A V-Model Design, and a Pilot Study of Its Deterministic Core. arXiv:2609.31937.
+12. Grounded Scaling: Why Agentic AI Needs Deterministic Environments. arXiv:2606.22495.
+13. RAGAS: Automated Evaluation of Retrieval Augmented Generation. EACL 2024. arXiv:2309.15217.
+14. Beyond Pointwise Scores: Decomposed Criteria-Based Evaluation of LLM Responses (DeCE). EMNLP 2025 Industry. arXiv:2509.16093.
+15. Clinical Large Language Model Evaluation by Expert Review (CLEVER): Framework Development and Validation. JMIR AI 2025.
+16. Addressing Hallucinations with RAG and NMISS in Italian Healthcare LLM Chatbots. Data & Knowledge Engineering. arXiv:2412.04235.
+17. Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. NeurIPS 2023.
+18. Where Does Agent Reliability Come From? A Cross-Benchmark Decomposition of Verification Loops, Specialist Models, and Scaffolding in a Production Enterprise Agent. arXiv:2607.17044.
+19. CiteGuard: Faithful Citation Attribution for LLMs via Retrieval-Augmented Validation. ACL 2026. arXiv:2510.17853.
+20. VERICITE: Evaluating Sentence-Level Citation Faithfulness in Retrieval-Augmented Medical Question Answering. BioNLP@ACL 2026.
+21. Persuading the Judge: Adversarial Robustness and RAG Mitigation in LLM-Based Legal Citation Verification. NLLP 2026.
+22. Convergent Hallucination in Multi-LLM Consensus: A Two-Layer Guard with Empirical Evidence in UK/EU Regulated Domains. Zenodo 21314595.
+23. Guideline-enhanced large language models outperform physician-test takers on EASL Campus quizzes multiple choice questions. JHEP Reports 2025.
+24. HealthBench: Evaluating Large Language Models Towards Improved Human Health. arXiv:2505.08775.
+25. LegalBench: A Collaboratively Built Benchmark for Measuring Legal Reasoning in Large Language Models. NeurIPS 2023 Datasets. arXiv:2308.11462.
+26. When Citations Mislead? A Claim-Level Benchmark for Legal Hallucination Detection. arXiv:2610.10971.
 
 ### Software and frameworks
 
-26. Agentic GraphRAG Kit. GitHub: MarcelLeon/agentic-graphrag-kit.
-27. Memgraph MCP server (mcp-memgraph). Memgraph.
-28. Neo4j + Google ADK (Agent Development Kit) GraphRAG integration.
-29. JetBrains: We Gave AI Agents a Live Jupyter Kernel in PyCharm. JetBrains Blog 2026.
-30. Snowflake Cortex Agents / Cortex Code Agent SDK / Notebooks.
+27. Agentic GraphRAG Kit. GitHub: MarcelLeon/agentic-graphrag-kit.
+28. Memgraph MCP server (mcp-memgraph). Memgraph.
+29. Neo4j + Google ADK (Agent Development Kit) GraphRAG integration.
+30. JetBrains: We Gave AI Agents a Live Jupyter Kernel in PyCharm. JetBrains Blog 2026.
+31. Snowflake Cortex Agents / Cortex Code Agent SDK / Notebooks.
 
 ### Prior work by the author
 
-31. Multi-engine Joint State Data Analysis. arXiv:2611.00807.
+32. GraphRAG in Practice. Southeast University Press, 2025. ISBN 978-7-5766-2283-6.
+33. Multi-engine Joint State Data Analysis. arXiv:2611.00807.
