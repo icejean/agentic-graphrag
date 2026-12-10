@@ -11,18 +11,28 @@
 | 文件 | 作用 |
 |---|---|
 | `README.md` | 仓库总览：一句话主张、结构、两档架构、数据、复现环境、许可 |
+| `README-en.md` | 仓库总览（英文版） |
 | `MANIFEST.md` | 本文件清单 |
+| `MANIFEST-en.md` | 本文件清单（英文版） |
 | `LICENSE` | MIT 许可 |
 | `requirements.txt` | graphrag 环境依赖（conda env: graphrag，Python 3.12，含 langgraph/neo4j/ragas/langchain 等全套） |
 | `.gitignore` | 忽略 `__pycache__`/`.ipynb_checkpoints`/`.pytest_cache`/`.docx`/`.env`/`.datasources.json` 等 |
 
 ---
 
-## paper/ — 论文与设计文档（4）
+## paper/ — 论文与设计文档（12）
 
 | 文件 | 作用 |
 |---|---|
 | `graphrag-paper-draft-v3.md` | **中文定稿（第三稿）**《从单体优化到确定性治理》——确定性治理主驱动 + 独立验证信任保证 |
+| `graphrag-paper-draft-v3-en.md` | **英文稿**（arXiv LaTeX 的来源） |
+| `gen_tex.py` | 从英文稿生成 `graphrag-paper.tex`（标题/摘要抽取、引用替换、pandoc 转换、Unicode 处理） |
+| `graphrag-paper.tex` | arXiv 投稿 LaTeX 源码 |
+| `graphrag-paper.pdf` | 编译好的 arXiv 投稿 PDF（25 页） |
+| `refs.bib` | 参考文献（BibTeX，33 条） |
+| `appendix-question-list-en.md` | 题目清单英译（115 个唯一题目：pilot 20 + scaled 100，5 题重叠；仅题面） |
+| `appendix-question-list-zh-en.md` | 题目清单中英对照（逐题校对用） |
+| `gen_appendix.py` | 从基准 JSON 生成两份题目清单附件 |
 | `graphrag-kgadapter-dev-guide.md` | KGAdapter 开发指南（8 可变点复制法，一域一 MCP 工具） |
 | `graphrag-2026-advances.md` | 2026 年 GraphRAG 相关进展调研（KAG/LightRAG/LegalGraphRAG 等） |
 | `graphrag-architecture-one-pager.md` | 架构一页纸 |

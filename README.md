@@ -2,6 +2,8 @@
 
 > **Agentic GraphRAG: From Monolithic Optimization to Deterministic Governance — the main driver and trust guarantee for *stably* exceeding experts**
 
+> **English version**: [README-en.md](README-en.md)
+
 本仓库是论文 **《从单体优化到确定性治理：Agentic GraphRAG 稳定超专家的主驱动与信任保证》** 的源码与数据，覆盖税收法规知识图谱的完整建图管线、两档（轻/重）MCP 适配器、评测体系与全量证据。
 
 论文正文见 [`paper/graphrag-paper-draft-v3.md`](paper/graphrag-paper-draft-v3.md)（中文定稿）。
