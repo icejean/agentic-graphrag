@@ -6,6 +6,8 @@ This repository holds the source code and data for the paper **"From Monolithic 
 
 The paper is at [`paper/graphrag-paper-draft-v3-en.md`](paper/graphrag-paper-draft-v3-en.md) (English draft), [`paper/graphrag-paper-draft-v3.md`](paper/graphrag-paper-draft-v3.md) (中文定稿), and the compiled arXiv submission is [`paper/graphrag-paper.pdf`](paper/graphrag-paper.pdf).
 
+> **A note on language.** The gold question bank (`data/qa_gold.json`), the light- and heavy-tier answers, and the tax-regulation document library are all in Chinese and have **not** been translated to English. Only the question *stems* of the pilot (20 questions) and scaled (100 questions) evaluation sets are translated — see [`paper/appendix-question-list-en.md`](paper/appendix-question-list-en.md).
+
 ---
 
 ## One-sentence thesis
