@@ -287,7 +287,7 @@ GraphRAG 与 Harness 的集成，按检索策略封装的完成度，可分**轻
 
 - **图谱**：税收法规知识图谱（Neo4j）——全国 5,025 份、广东 3,239 份、深圳 67 份；文档节点带 `region/level/source` 时空护栏 + `effect_level` 效力属性；约 9.8 万条款节点。
 - **gold**：三个官方税务局网站的热点问答共 1993 条（全国 571 / 广东 1099 / 深圳 323），逐条经三条硬门槛一票否决筛选：① `verbatim` 拒「条文逐字转贴」——无综合、检索即答案、测不出推理；② `operational` 拒「系统操作步骤」——电子税务局 how-to 等，法规 KG 答不了；③ `unanswerable` 拒「核心法规不在 KG」——支撑最终结论的法规检索不到、gold 不公平。筛后 **1274 条可用**：1164 条合格 + 110 条核心法规已废止/失效——后者**不筛除**、单独标记 `gold_outdated` 作时空护栏测试专项，并用于溯源/覆盖维度的空过判定（见 §4.3）。
-- **题集**：分层抽样（source × answer_type × region）。pilot 20 题（binary 9 / numeric 2 / semantic 8 / list 1；地域全国 12 / 广东 4 / 深圳 4）；规模化 100 题（binary 48 / numeric 8 / semantic 39 / list 5；地域全国 84 / 广东 8 / 深圳 8；outdated 专项强制纳入 20 题）。
+- **题集**：分层抽样（source × answer_type × region）。pilot 20 题（binary 9 / numeric 2 / semantic 8 / list 1；地域全国 12 / 广东 4 / 深圳 4）；规模化 100 题（binary 48 / numeric 8 / semantic 39 / list 5；地域全国 84 / 广东 8 / 深圳 8；outdated 专项强制纳入 20 题）。两套题目的完整题面（已译英）见仓库 `paper/appendix-question-list-en.md`。
 - **环境**：judge = deepseek-v4-pro，embedding = bge-m3，Harness = DSH，测评框架 = Ragas 0.3.2。
 
 ### 5.3 结果：两档 95% / 96%（差 1 点不显著，SOTA 级）
