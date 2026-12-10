@@ -1,4 +1,4 @@
-# Agentic GraphRAG: From Monolithic Optimization to Deterministic Governance
+# Agentic GraphRAG: From Monolithic Optimization to Deterministic Governance · [中文](README.md)
 
 > **Agentic GraphRAG: From Monolithic Optimization to Deterministic Governance — the main driver and trust guarantee for *stably* exceeding experts**
 
