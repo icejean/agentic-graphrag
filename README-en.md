@@ -4,7 +4,7 @@
 
 This repository holds the source code and data for the paper **"From Monolithic Optimization to Deterministic Governance: The Main Driver and Trust Guarantee for Stably Exceeding Experts in Agentic GraphRAG"**, covering the complete construction pipeline of a tax-regulation knowledge graph, the two-tier (light/heavy) MCP adapters, the evaluation framework, and all evidence.
 
-The paper is at [`paper/graphrag-paper-draft-v3-en.md`](paper/graphrag-paper-draft-v3-en.md) (English draft), [`paper/graphrag-paper-draft-v3.md`](paper/graphrag-paper-draft-v3.md) (Chinese final draft), and the compiled arXiv submission is [`paper/graphrag-paper.pdf`](paper/graphrag-paper.pdf).
+The paper is published on arXiv: **[arXiv:2612.16401](https://arxiv.org/abs/2612.16401)**. The source is at [`paper/graphrag-paper-draft-v3-en.md`](paper/graphrag-paper-draft-v3-en.md) (English draft), [`paper/graphrag-paper-draft-v3.md`](paper/graphrag-paper-draft-v3.md) (Chinese final draft), and the compiled arXiv submission is [`paper/graphrag-paper.pdf`](paper/graphrag-paper.pdf).
 
 > **A note on language.** The gold question bank (`data/qa_gold.json`), the light- and heavy-tier answers, and the tax-regulation document library are all in Chinese and have **not** been translated to English. Only the question *stems* of the pilot (20 questions) and scaled (100 questions) evaluation sets are translated — see [`paper/appendix-question-list-en.md`](paper/appendix-question-list-en.md).
 
