@@ -89,7 +89,7 @@ agentic-graphrag/
 
 ### gold 题库（qa_gold）
 
-`data/qa_gold.json` 为评测 gold 全集 **2000 条**，三源均为官方税务局网站公开内容（无版权问题）：
+`data/qa_gold.json` 为评测 gold 全集 **2000 条**，三源均为官方税务局网站公开内容（无版权问题）。也可从 HuggingFace 直接下载：[`tax-regulation-qa-gold`](https://huggingface.co/datasets/JeanYe/tax-regulation-qa-gold)（2000 条 + 字段/来源/题型分布/引用说明）：
 
 | source | 数量 | 出处 |
 |---|---|---|

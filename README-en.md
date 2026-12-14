@@ -97,7 +97,7 @@ Document bodies and hierarchy are stored in MySQL (schema in `code/pipeline/sche
 
 ### Gold question bank (qa_gold)
 
-`data/qa_gold.json` is the full evaluation gold set of **2000 items**, all from public official tax-bureau website content (no copyright issue):
+`data/qa_gold.json` is the full evaluation gold set of **2000 items**, all from public official tax-bureau website content (no copyright issue). It can also be downloaded directly from HuggingFace: [`tax-regulation-qa-gold`](https://huggingface.co/datasets/JeanYe/tax-regulation-qa-gold) (2000 items + field / source / answer-type distribution / citation notes):
 
 | source | count | origin |
 |---|---|---|
