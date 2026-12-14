@@ -93,7 +93,7 @@ The knowledge graph is built from tax-regulation documents on official tax-burea
 | `guangdong` (Guangdong) | 3,239 | guangdong.chinatax.gov.cn local regulations | 180 |
 | `shenzhen` (Shenzhen) | 67 | shenzhen.chinatax.gov.cn local regulations (city with independent planning status) | 232 |
 
-Document bodies and hierarchy are stored in MySQL (schema in `code/pipeline/schema.sql`); the graph is stored in Neo4j (`__TAX_*__` nodes). It can be downloaded directly from [`neo4j.dump`](https://jeanye.cn/tmp/neo4j.dump), or rebuilt with the crawlers in `code/pipeline/`.
+Document bodies and hierarchy are stored in MySQL (schema in `code/pipeline/schema.sql`); the graph is stored in Neo4j (`__TAX_*__` nodes). It can be downloaded directly from [`neo4j.dump`](https://huggingface.co/datasets/JeanYe/tax-regulation-knowledge-graph), or rebuilt with the crawlers in `code/pipeline/`.
 
 ### Gold question bank (qa_gold)
 
@@ -127,7 +127,7 @@ Python dependencies are pinned in [`requirements.txt`](requirements.txt) (`pip i
 
 Full reproduction requires the following runtime environments (none are included in this repository):
 
-1. **Neo4j graph database** `tax_regulation`: built from public regulation sources by the `code/pipeline/` construction chain (`build_graph.py` + `build_embedding.py`, bge-m3 vectors). **Alternatively, download the pre-built graph** (≈2GB) [`neo4j.dump`](https://jeanye.cn/tmp/neo4j.dump) and load it with `neo4j-admin database load`, skipping crawling + construction + vectorization. The dump has been cleaned to a **pure tax-regulation-domain subgraph** containing only the six `__TAX_*__` label families (`__TAX_DOCUMENT__`/`__TAX_ITEM__`/`__TAX_INTERPRETATION__`/`__TAX_ATTACHMENT__`/`__TAX_GUIDANCE__`/`__TAX_REGULATION__`), with no unrelated subgraphs.
+1. **Neo4j graph database** `tax_regulation`: built from public regulation sources by the `code/pipeline/` construction chain (`build_graph.py` + `build_embedding.py`, bge-m3 vectors). **Alternatively, download the pre-built graph** (≈2GB) [`neo4j.dump`](https://huggingface.co/datasets/JeanYe/tax-regulation-knowledge-graph) and load it with `neo4j-admin database load`, skipping crawling + construction + vectorization. The dump has been cleaned to a **pure tax-regulation-domain subgraph** containing only the six `__TAX_*__` label families (`__TAX_DOCUMENT__`/`__TAX_ITEM__`/`__TAX_INTERPRETATION__`/`__TAX_ATTACHMENT__`/`__TAX_GUIDANCE__`/`__TAX_REGULATION__`), with no unrelated subgraphs.
 2. **MySQL database** `tax_regulation`: contains `documents` and other tables; the `qa_gold` table has been exported to `data/qa_gold.json` and can be re-inserted.
 3. **DeepSeek API**: the key is read from a local `.datasources.json` or a backend credential file (see `code/mcp/config.py`) and **never enters the repository**.
 4. **DataAI Portal runtime (required for full reproduction)**: the two-tier architecture's Harness Agent (outer orchestration / independent verification) runs on top of **DataAI Portal + DeepSeek Harness / OpenClaw backends**. DataAI Portal is currently **not open source**; for partial reproduction, see the open-source [DataAI](https://github.com/icejean/dataai_with_jupyterlab_and_rstudio) and implement the **MCP Cypher execution engine** yourself (the deterministic computation channel that "recomputes to verify GraphRAG retrieval").
